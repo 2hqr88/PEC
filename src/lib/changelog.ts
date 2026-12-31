@@ -8,6 +8,30 @@ export interface ChangelogEntry {
 
 export const PEC_CHANGELOG: ChangelogEntry[] = [
   {
+    version: '0.33.0',
+    date: '2026-12-31',
+    changes: {
+      en: [
+        'Added PEC Documentation tile in General Settings with a submenu starting with the Manual item (placeholder ready for the user guide).',
+      ],
+      es: [
+        'Se agregó la tarjeta Documentación de PEC en Configuración general con su submenú inicial incluyendo Manual (sin enlace por ahora, lista para agregar la guía).',
+      ],
+    },
+  },
+  {
+    version: '0.32.0',
+    date: '2026-12-31',
+    changes: {
+      en: [
+        'Redesigned Expenses, Dashboard, and Settings tabs into a prominent bordered button menu bar with icons and bold active styling.',
+      ],
+      es: [
+        'Las pestañas Gastos, Tablero y Configuración ahora son un menú claro de botones con borde, iconos, texto más grande en negrita y resaltado en la pestaña activa.',
+      ],
+    },
+  },
+  {
     version: '0.31.0',
     date: '2026-12-31',
     changes: {

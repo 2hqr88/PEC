@@ -1,10 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
+  BookOpen,
   CheckCircle2,
+  ChevronRight,
   CloudDownload,
   Contrast,
   FileSearch,
+  FileText,
   Globe,
   History,
   Loader2,
@@ -78,6 +81,7 @@ export function GeneralSettingsView({
   const [availableVersion, setAvailableVersion] = useState<string | null>(null);
   const [errorDetail, setErrorDetail] = useState<string | null>(null);
   const [showHistory, setShowHistory] = useState(false);
+  const [subView, setSubView] = useState<'main' | 'docs'>('main');
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const runCheck = useCallback(async () => {
@@ -207,6 +211,43 @@ export function GeneralSettingsView({
     { id: 'aero', label: t('Frutiger Aero'), icon: <Sparkles className="h-4 w-4" /> },
   ];
 
+  if (subView === 'docs') {
+    return (
+      <div className="mx-auto max-w-5xl space-y-5">
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setSubView('main')}
+            className="pec-surface inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm font-medium hover:bg-[var(--pec-subtle)] cursor-pointer"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            <span>{t('Back')}</span>
+          </button>
+          <h1 className="text-xl font-bold tracking-tight">{t('PEC Documentation')}</h1>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {/* Submenu: Manual (unlinked placeholder for future user manual) */}
+          <button
+            type="button"
+            aria-disabled="true"
+            className="pec-surface flex flex-col items-center justify-center gap-3 rounded-xl border p-6 text-center opacity-85 transition-colors cursor-default"
+          >
+            <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[var(--pec-border)] bg-[var(--pec-subtle)]">
+              <FileText className="h-8 w-8" style={{ color: 'var(--pec-accent)' }} />
+            </div>
+            <div className="space-y-1">
+              <div className="text-base font-bold">{t('Manual')}</div>
+              <div className="text-xs text-[var(--pec-muted)]">
+                {t('User guide — coming soon')}
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="mx-auto max-w-5xl space-y-5">
       <div className="flex items-center gap-3">
@@ -267,6 +308,26 @@ export function GeneralSettingsView({
             </button>
           </div>
         </div>
+
+        {/* PEC Documentation (opens submenu with Manual) */}
+        <button
+          type="button"
+          onClick={() => setSubView('docs')}
+          className="pec-surface flex items-center justify-between gap-4 rounded-lg border p-5 text-left transition-all hover:border-[var(--pec-accent)] hover:bg-[var(--pec-subtle)] cursor-pointer md:col-span-2"
+        >
+          <div className="flex items-center gap-4">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[var(--pec-border)] bg-[var(--pec-subtle)]">
+              <BookOpen className="h-6 w-6" style={{ color: 'var(--pec-accent)' }} />
+            </div>
+            <div>
+              <div className="text-base font-bold leading-tight">{t('PEC Documentation')}</div>
+              <div className="mt-0.5 text-xs text-[var(--pec-muted)]">
+                {t('Guides and user manual for PEC')}
+              </div>
+            </div>
+          </div>
+          <ChevronRight className="h-5 w-5 shrink-0 text-[var(--pec-muted)]" />
+        </button>
 
         {/* Language */}
         <div className="pec-surface space-y-3 rounded-lg border p-5">

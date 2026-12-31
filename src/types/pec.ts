@@ -1,4 +1,4 @@
-export const PEC_VERSION = '0.31.0';
+export const PEC_VERSION = '0.33.0';
 export const PEC_RELEASE = '20261231';
 export const PEC_DEVELOPER = '2HQR88';
 

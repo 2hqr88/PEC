@@ -7,7 +7,7 @@ Este repositorio está preparado para **actualizaciones rápidas en GitHub** y g
 - **`PEC_Instalador.zip`**: paquete completo con `PEC.html` (versión offline con PDF.js integrado), `PEC.ico` (icono HD multi-resolución 16–256 px), `Instalar_PEC.bat`, `Abrir_PEC.bat`, `Actualizar_PEC.bat`, `CHANGELOG.md`, `LEEME.txt` y `Guia_Power_Automate_PEC.txt`.
 - **`Actualizar_PEC.bat`**: actualiza únicamente `PEC.html` en tu carpeta OneDrive **sin tocar `_Data/`, `Projects/` ni `_Inbox/`** (crea respaldo en `PEC.html.bak` y abre la app).
 - **`PEC_Web_Dist.zip`**: compilación web lista para desplegar en GitHub Pages, Netlify o servidor propio.
-- **`CHANGELOG.md`**: historial de versiones y cambios de cada entrega (actualmente **V0.31.0**).
+- **`CHANGELOG.md`**: historial de versiones y cambios de cada entrega (actualmente **V0.33.0**).
 
 ## Desarrollo local
 

@@ -5,8 +5,11 @@ import {
   FileArchive,
   FolderOpen,
   GitBranch,
+  LayoutDashboard,
   Mail,
   Plus,
+  ReceiptText,
+  SlidersHorizontal,
   Table,
   Upload,
 } from 'lucide-react';
@@ -704,27 +707,48 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* Inner view tabs */}
-                <div className="flex gap-1 border-b border-[var(--pec-border)]">
+                {/* Inner view tabs — clear segmented menu bar */}
+                <div
+                  role="tablist"
+                  aria-label="Project navigation"
+                  className="pec-subtle inline-flex w-fit max-w-full flex-wrap items-center gap-1.5 rounded-xl border border-[var(--pec-border)] p-1.5 shadow-xs"
+                >
                   {(['expenses', 'dashboard', 'settings'] as const).map((tab) => {
+                    const isActive = activeTab === tab;
                     const label =
                       tab === 'expenses'
                         ? t('Expenses')
                         : tab === 'dashboard'
                           ? t('Dashboard')
                           : t('Settings');
+                    const icon =
+                      tab === 'expenses' ? (
+                        <ReceiptText className="h-4 w-4 shrink-0" />
+                      ) : tab === 'dashboard' ? (
+                        <LayoutDashboard className="h-4 w-4 shrink-0" />
+                      ) : (
+                        <SlidersHorizontal className="h-4 w-4 shrink-0" />
+                      );
                     return (
                       <button
                         key={tab}
                         type="button"
+                        role="tab"
+                        aria-selected={isActive}
                         onClick={() => setActiveTab(tab)}
-                        className={`border-b-2 px-4 py-2 text-sm font-semibold transition-colors cursor-pointer ${
-                          activeTab === tab
-                            ? 'border-[var(--pec-accent)] text-[var(--pec-accent)]'
-                            : 'border-transparent text-[var(--pec-muted)] hover:text-[var(--pec-text)]'
+                        className={`inline-flex items-center gap-2 rounded-lg border px-5 py-2.5 text-[15px] font-bold tracking-tight transition-all cursor-pointer ${
+                          isActive
+                            ? 'border-transparent text-white shadow-sm'
+                            : 'pec-surface border-[var(--pec-border)] text-[var(--pec-text)] opacity-85 hover:opacity-100 hover:border-[var(--pec-accent)]'
                         }`}
+                        style={
+                          isActive
+                            ? { backgroundColor: 'var(--pec-accent)' }
+                            : undefined
+                        }
                       >
-                        {label}
+                        {icon}
+                        <span>{label}</span>
                       </button>
                     );
                   })}

@@ -3,6 +3,14 @@
 Todos los cambios importantes de **PEC** se registran en este archivo.
 El formato sigue [Semantic Versioning](https://semver.org/lang/es/).
 
+## [0.33.0] - 2026-12-31
+### Agregado
+- **Documentación de PEC en Configuración general**: nuevo botón/tarjeta bilingüe (**PEC Documentation / Documentación de PEC**) con submenú propio que incluye la primera opción **Manual** (sin enlace por ahora, lista para conectar la guía de uso más adelante).
+
+## [0.32.0] - 2026-12-31
+### Cambiado
+- **Menú visible de pestañas (Gastos, Tablero y Configuración)**: se transformaron en una barra tipo menú segmentado con botones con borde, iconos, texto más grande en negrita y resaltado azul sólido en la pestaña activa para distinguirlas claramente en todos los temas.
+
 ## [0.31.0] - 2026-12-31
 ### Cambiado
 - **Botón de recargar en el encabezado**: el icono circular junto a Configuración general ahora solo recarga los datos de la aplicación (carpeta conectada, hojas y bandeja de correo) en caso de cambios externos o desconexión de internet; ya no descarga actualizaciones de software.
