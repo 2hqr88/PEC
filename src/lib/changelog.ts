@@ -8,6 +8,18 @@ export interface ChangelogEntry {
 
 export const PEC_CHANGELOG: ChangelogEntry[] = [
   {
+    version: '0.33.3',
+    date: '2026-12-31',
+    changes: {
+      en: [
+        'Added a Copy button next to every field (WBS, CTN, Cost Center / Internal Order) inside the Line/Station popover in the Expenses table, matching Dashboard.',
+      ],
+      es: [
+        'Se agregó el botón Copiar junto a cada campo (WBS, CTN, Centro de Costos / Orden Interna) en el pop-up de Línea/Estación de la tabla de Gastos, igual que en Tablero.',
+      ],
+    },
+  },
+  {
     version: '0.33.2',
     date: '2026-12-31',
     changes: {

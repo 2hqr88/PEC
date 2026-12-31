@@ -1,7 +1,8 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   Check,
+  Copy,
   Eye,
   Pencil,
   Plus,
@@ -35,6 +36,7 @@ interface ExpenseTableProps {
   onUploadFile: (row: ExpenseRow, kind: 'Quotation' | 'PO' | 'Invoice', file: File, slotIdx?: number) => void;
   onToggleSap: (row: ExpenseRow, approved: boolean) => void;
   onGoToSettings: () => void;
+  onCopy: (text: string, label: string) => void;
 }
 
 export function ExpenseTable({
@@ -48,11 +50,42 @@ export function ExpenseTable({
   onUploadFile,
   onToggleSap,
   onGoToSettings,
+  onCopy,
 }: ExpenseTableProps) {
   const [query, setQuery] = useState('');
   const [lineFilter, setLineFilter] = useState('');
   const [statusFilter, setStatusFilter] = useState<ExpenseFilterStatus>('all');
   const [dragKey, setDragKey] = useState<string | null>(null);
+  const [linePop, setLinePop] = useState<{ line: string; left: number; top: number } | null>(null);
+
+  useEffect(() => {
+    if (!linePop) return;
+    const onDocClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (!target?.closest('[data-line-pop]') && !target?.closest('[data-line-btn]')) {
+        setLinePop(null);
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLinePop(null);
+    };
+    const onScroll = () => setLinePop(null);
+    document.addEventListener('click', onDocClick);
+    document.addEventListener('keydown', onKey);
+    window.addEventListener('scroll', onScroll, true);
+    return () => {
+      document.removeEventListener('click', onDocClick);
+      document.removeEventListener('keydown', onKey);
+      window.removeEventListener('scroll', onScroll, true);
+    };
+  }, [linePop]);
+
+  const openLinePop = (e: React.MouseEvent<HTMLButtonElement>, line: string) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    const width = 300;
+    const left = Math.max(8, Math.min(r.left, window.innerWidth - width - 12));
+    setLinePop((prev) => (prev?.line === line && Math.abs(prev.top - (r.bottom + 6)) < 2 ? null : { line, left, top: r.bottom + 6 }));
+  };
 
   const baseCur = data.meta.currency || 'USD';
   const fxOther = otherCurrencies(baseCur);
@@ -426,7 +459,19 @@ export function ExpenseTable({
                     </td>
 
                     <td className="px-3 py-2.5 text-xs font-medium">
-                      {row.linea || '—'}
+                      {row.linea ? (
+                        <button
+                          type="button"
+                          data-line-btn="true"
+                          onClick={(e) => openLinePop(e, row.linea)}
+                          title={t('Click for details')}
+                          className="underline decoration-dotted underline-offset-2 transition-colors hover:text-[var(--pec-accent)] cursor-pointer"
+                        >
+                          {row.linea}
+                        </button>
+                      ) : (
+                        '—'
+                      )}
                       {row.review && (
                         <div className="mt-0.5 text-[10px] font-bold uppercase tracking-wide" style={{ color: 'var(--pec-warn-text)' }}>
                           {t('Review')}
@@ -641,6 +686,50 @@ export function ExpenseTable({
           </tbody>
         </table>
       </div>
+
+      {linePop && (() => {
+        const info = data.meta.lineInfo?.[linePop.line];
+        const fields = [
+          { label: 'WBS', value: info?.wbs || '' },
+          { label: 'CTN', value: info?.ctn || '' },
+          { label: t('Cost Center / Internal Order'), value: info?.cc || '' },
+        ].filter((f) => f.value.trim());
+
+        return (
+          <div
+            data-line-pop="true"
+            className="pec-surface fixed z-50 min-w-[230px] max-w-[320px] rounded-xl border p-3 shadow-lg"
+            style={{ left: linePop.left, top: linePop.top }}
+          >
+            <div className="mb-1.5 text-sm font-bold">{linePop.line}</div>
+            {fields.length > 0 ? (
+              <div className="space-y-1.5">
+                {fields.map((f) => (
+                  <div key={f.label} className="flex items-center justify-between gap-2 text-xs">
+                    <div className="min-w-0">
+                      <span className="text-[var(--pec-muted)]">{f.label} </span>
+                      <span className="font-mono-num font-bold break-all">{f.value}</span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => onCopy(f.value, `${f.label} ${linePop.line}`)}
+                      className="shrink-0 rounded p-1 text-[var(--pec-muted)] transition-colors hover:bg-[var(--pec-subtle)] hover:text-[var(--pec-accent)] cursor-pointer"
+                      title={t('Copy')}
+                      aria-label={t('Copy')}
+                    >
+                      <Copy className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="text-xs text-[var(--pec-muted)]">
+                {t('No details saved for this line')}
+              </div>
+            )}
+          </div>
+        );
+      })()}
     </div>
   );
 }

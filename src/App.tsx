@@ -766,6 +766,7 @@ export default function App() {
                     onUploadFile={handleUploadFile}
                     onToggleSap={handleToggleSap}
                     onGoToSettings={() => setActiveTab('settings')}
+                    onCopy={handleCopy}
                   />
                 )}
 

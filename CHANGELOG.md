@@ -3,6 +3,10 @@
 Todos los cambios importantes de **PEC** se registran en este archivo.
 El formato sigue [Semantic Versioning](https://semver.org/lang/es/).
 
+## [0.33.3] - 2026-12-31
+### Agregado
+- **Botón de copiar en el pop-up de Línea/Estación**: al abrir una estación o línea en la tabla de **Gastos**, cada campo guardado (**WBS**, **CTN** y **Cost Center / Internal Order**) ahora muestra un botón de copiar igual al del **Tablero** (tanto en `PEC.html` como en la app web).
+
 ## [0.33.2] - 2026-12-31
 ### Agregado
 - **Protección de ubicación al actualizar (`PEC.html`)**: antes de sobrescribir, PEC muestra la ruta exacta desde donde se está ejecutando y verifica que la carpeta conectada corresponda realmente a esa misma copia (incluso si existen dos carpetas distintas llamadas `PEC`). Si no coinciden, detiene la actualización y te permite elegir la carpeta correcta para actualizar exactamente la copia abierta y guardarla como carpeta conectada.
