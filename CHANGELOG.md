@@ -1,0 +1,32 @@
+# Changelog — PEC (Project Expense Control)
+
+Todos los cambios importantes de **PEC** se registran en este archivo.
+El formato sigue [Semantic Versioning](https://semver.org/lang/es/).
+
+## [0.31.0] - 2026-12-31
+### Cambiado
+- **Botón de recargar en el encabezado**: el icono circular junto a Configuración general ahora solo recarga los datos de la aplicación (carpeta conectada, hojas y bandeja de correo) en caso de cambios externos o desconexión de internet; ya no descarga actualizaciones de software.
+- **Tarjeta de Actualizaciones**: se movió **después de Tema** dentro de Configuración general y ahora usa un icono distinto de descarga de código/nube (`CloudDownload`) para diferenciarla claramente del botón de recargar.
+- **Icono de aplicación HD**: nuevo icono de alta nitidez (`PEC.ico` multi-resolución 16–256 px y `pec-icon.png` 256×256 con fondo transparente) incluido en el instalador `PEC_Instalador.zip`, en la web y en `PEC.html` para eliminar el efecto pixeleado en la barra de tareas de Windows.
+
+### Agregado
+- **Control de versiones**: archivo `CHANGELOG.md`, sincronización de versión en `package.json`, `PEC_VERSION` y `PEC.html`, además de un botón de **Historial** dentro de **Actualizaciones** para consultar los cambios de cada versión.
+
+## [0.30.0] - 2026-12-31
+### Cambiado
+- **Actualizaciones automáticas sin configuración manual**: se eliminó el campo de repositorio de GitHub y el botón *Configure repo* de la tarjeta **Actualizaciones**. Ahora GitHub Actions incrusta el repositorio automáticamente en cada versión y el usuario solo usa botones simples (**Actualizar**, **Reiniciar PEC**, **Buscar ahora** y **Desde archivo**).
+- **Corrección visual**: el botón **Reiniciar PEC** ahora permanece oculto hasta que termina de aplicarse una actualización.
+
+## [0.29.0] - 2026-12-30
+### Agregado
+- **Tarjeta de Actualizaciones en Configuración general**: muestra la versión instalada, detecta si existe una nueva versión en GitHub, permite actualizar `PEC.html` (con respaldo `PEC.html.bak` sin tocar `_Data`, `Projects` ni `_Inbox`) y ofrece el botón **Reiniciar PEC**.
+- **Acceso directo corregido**: `Instalar_PEC.bat` genera `PEC.lnk` en el escritorio apuntando exactamente a la carpeta donde se instaló PEC.
+
+## [0.28.0] - 2026-12-29
+### Agregado
+- **Preparación para GitHub y descargas rápidas**: flujo automático `.github/workflows/release.yml`, scripts `Instalar_PEC.bat`, `Abrir_PEC.bat`, `Actualizar_PEC.bat` y descarga directa de `PEC_Instalador.zip`.
+- **Fecha y hora en SAP Approval**: la columna ahora muestra la fecha en la primera línea y la hora (`HH:MM`) en la segunda línea para mantener el ancho compacto.
+
+## [0.25.0] - 2026-12-08
+### Agregado
+- Versión base de **Project Expense Control (PEC)** con gestión de hojas de proyecto, cotizaciones, POs, facturas, aprobación SAP, lectura automática de PDFs de PO, exportación de reportes/CSV/ZIP, idiomas EN/ES y temas (Automático, Alto contraste, Oscuro, Claro y Frutiger Aero).

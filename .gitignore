@@ -1,0 +1,28 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Never upload PDFs, backups, or personal/company data to GitHub
+*.pdf
+*.PDF
+*.bak
+_Data/
+Projects/
+_Inbox/
+release_pkg/
+PEC_Instalador.zip
+PEC_Web_Dist.zip
+
+# Ignore attached sample PDFs, screenshots, and sample JSONs
+public/assets/aistudio/*.pdf
+public/assets/aistudio/*.PDF
+public/assets/aistudio/gastos_*.json
+public/assets/aistudio/projects_*.json
+public/assets/aistudio/po-format_*.json
+public/assets/aistudio/applet_access_history_*.json
+public/assets/aistudio/image_*.png

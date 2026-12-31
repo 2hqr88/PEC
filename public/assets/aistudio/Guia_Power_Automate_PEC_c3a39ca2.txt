@@ -1,0 +1,84 @@
+﻿PEC - GUIA: POs POR CORREO CON POWER AUTOMATE  (PEC V0.20.0)
+=============================================================
+
+QUE HACE
+Usted reenvia el correo de la PO con el asunto:   PO# F-150
+(F-150 = nombre de la hoja en PEC). Power Automate guarda el PDF en
+   <carpeta PEC en OneDrive>\_Inbox\F-150\
+OneDrive lo sincroniza a su PC y PEC lo importa solo: crea el gasto en la hoja
+F-150 con PO#, PR#, proveedor, moneda y Net Value, guarda el PDF en la carpeta
+del gasto (...\PO\) y marca la fila con "Review". Usted completa Line, Activity
+y comentarios con Edit > Save (al guardar se quita la marca "Review").
+
+REGLAS DEL ASUNTO
+ - Debe contener "PO#" y terminar con el nombre de la hoja:  PO# F-150
+   ("RV: PO# F-150" tambien sirve). No escriba nada despues del nombre.
+ - Mayusculas, espacios y guiones no importan: "po# f150" tambien llega a F-150.
+ - Solo se guardan los adjuntos .pdf (firmas e imagenes se ignoran).
+
+
+CREAR EL FLUJO (una sola vez, unos 10 minutos)
+----------------------------------------------
+Antes: anote la ruta de su carpeta PEC dentro de OneDrive.
+Ejemplo: si PEC esta en  C:\Users\usted\OneDrive - Empresa\PEC  la ruta es  /PEC
+
+ 1. Entre a  make.powerautomate.com  con su cuenta de la empresa.
+ 2. Crear > Flujo de nube automatizado.
+    Nombre: PEC - POs por correo
+    Desencadenador: "Cuando llega un nuevo correo electronico (V3)" (Office 365 Outlook) > Crear.
+ 3. En el desencadenador abra "Mostrar todo" / Parametros avanzados y llene:
+      Carpeta ......................... Bandeja de entrada (Inbox)
+      De (From) ....................... SU propio correo (asi solo cuentan sus reenvios)
+      Solo con datos adjuntos ......... Si
+      Incluir datos adjuntos .......... Si
+      Filtro de asunto ................ PO#
+ 4. + Nuevo paso > "Inicializar variable"
+      Nombre: Hoja     Tipo: Cadena (String)
+      Valor: pestana Expresion (fx) y pegue:
+        trim(last(split(toUpper(triggerOutputs()?['body/subject']),'PO#')))
+ 5. + Nuevo paso > "Aplicar a cada uno" (Apply to each)
+      Seleccione: "Datos adjuntos" (Attachments) del desencadenador.
+ 6. DENTRO del ciclo: + Agregar una accion > "Condicion"
+      Valor izquierdo (Expresion):  endsWith(toLower(item()?['name']),'.pdf')
+      Operador: es igual a      Valor derecho (Expresion):  true
+ 7. En la rama "Verdadero" / "True": + Agregar accion > OneDrive para la Empresa > "Crear archivo"
+      Ruta de la carpeta (Expresion; cambie /PEC por SU ruta, ej. /Automation/PEC):
+        concat('/PEC/_Inbox/',variables('Hoja'))
+      OJO: la diagonal despues de _Inbox es obligatoria. Sin ella se crea una carpeta
+      "_InboxF-150" que PEC no ve.
+      Nombre de archivo (Expresion):
+        concat(formatDateTime(utcNow(),'yyyyMMdd-HHmmss'),'_',substring(guid(),0,6),'_',item()?['name'])
+      Contenido del archivo: contenido dinamico "Contenido de datos adjuntos"
+                             (Attachments Content)
+ 8. Guardar. Pruebe: reenviese una PO con asunto  PO# <su hoja>  y revise en
+    "Historial de ejecuciones" que el paso salio en verde. En 1-2 minutos el PDF
+    aparece en OneDrive\PEC\_Inbox\<hoja>\.
+
+
+CUANDO IMPORTA PEC
+ - Al abrir PEC / conectar la carpeta.
+ - Al volver a la ventana de PEC (maximo una vez por minuto) y cada 5 minutos.
+ - Cuando pulsa el boton "Email POs" (arriba).
+ PEC no importa mientras usted tiene una ventana o cambios sin guardar abiertos.
+ Al terminar muestra un resumen: Imported / Not imported / Waiting.
+
+QUE PASA EN CADA CASO
+ - PO nueva ............. gasto nuevo con la siguiente numeracion, marcado "Review".
+ - Ya habia un gasto con ese PR# y sin PO ... la PO se agrega a ese gasto.
+ - Ya habia un gasto con ese PO# sin PDF ... el PDF se agrega a ese gasto.
+ - PO duplicada (ese PO# ya tiene PDF) ... no se importa; el PDF va a
+   _Inbox\_Not imported\<hoja>\. Si es el mismo archivo, solo se borra del Inbox.
+ - No se pudo leer el PO# (PDF escaneado, otro formato) ... va a _Inbox\_Not imported\.
+   Agreguelo a mano con "+ PDF".
+ - No existe la hoja del asunto ... el PDF se queda en _Inbox\<nombre>\ esperando.
+   Cree la hoja con ese nombre y pulse "Email POs".
+ - Falta tipo de cambio para la moneda de la PO ... se guarda el monto original y el
+   Net Value queda en 0 hasta que ponga la tasa en Settings y guarde el gasto.
+
+PROBLEMAS
+ - El flujo falla en "Crear archivo" por la carpeta: cree a mano la carpeta
+   _Inbox\<hoja> en OneDrive y vuelva a probar.
+ - El PDF llega danado: en "Contenido del archivo" use la expresion
+     base64ToBinary(item()?['contentBytes'])
+ - En Power Automate en ingles los nombres son: "When a new email arrives (V3)",
+   "Initialize variable", "Apply to each", "Condition", "Create file".

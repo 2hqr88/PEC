@@ -1,0 +1,172 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --pec-bg: #f6f7f9;
+  --pec-surface: #ffffff;
+  --pec-subtle: #f0f2f5;
+  --pec-text: #141a24;
+  --pec-muted: #5a6475;
+  --pec-border: #d9dde5;
+  --pec-accent: #1f5fbf;
+  --pec-accent-hover: #184ea0;
+  --pec-ok-bg: #dcf5e3;
+  --pec-ok-text: #146c2e;
+  --pec-ok-bar: #16a34a;
+  --pec-warn-bg: #fef3c7;
+  --pec-warn-text: #8a5a00;
+  --pec-warn-border: #d97706;
+  --pec-bad-bg: #fee2e2;
+  --pec-bad-text: #991b1b;
+  --pec-bad-border: #dc2626;
+  --pec-po-bar: #2563eb;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --pec-bg: #0f1318;
+    --pec-surface: #171c24;
+    --pec-subtle: #1f2631;
+    --pec-text: #e8ecf2;
+    --pec-muted: #98a2b3;
+    --pec-border: #2c3544;
+    --pec-accent: #6ea3f5;
+    --pec-accent-hover: #89b5f8;
+    --pec-ok-bg: #123322;
+    --pec-ok-text: #86efac;
+    --pec-ok-bar: #22c55e;
+    --pec-warn-bg: #3b2a09;
+    --pec-warn-text: #fcd34d;
+    --pec-warn-border: #f59e0b;
+    --pec-bad-bg: #3f1515;
+    --pec-bad-text: #fca5a5;
+    --pec-bad-border: #ef4444;
+    --pec-po-bar: #60a5fa;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --pec-bg: #0f1318;
+  --pec-surface: #171c24;
+  --pec-subtle: #1f2631;
+  --pec-text: #e8ecf2;
+  --pec-muted: #98a2b3;
+  --pec-border: #2c3544;
+  --pec-accent: #6ea3f5;
+  --pec-accent-hover: #89b5f8;
+  --pec-ok-bg: #123322;
+  --pec-ok-text: #86efac;
+  --pec-ok-bar: #22c55e;
+  --pec-warn-bg: #3b2a09;
+  --pec-warn-text: #fcd34d;
+  --pec-warn-border: #f59e0b;
+  --pec-bad-bg: #3f1515;
+  --pec-bad-text: #fca5a5;
+  --pec-bad-border: #ef4444;
+  --pec-po-bar: #60a5fa;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="contrast"] {
+  color-scheme: light;
+  --pec-bg: #ffffff;
+  --pec-surface: #ffffff;
+  --pec-subtle: #ececec;
+  --pec-text: #000000;
+  --pec-muted: #1f1f1f;
+  --pec-border: #000000;
+  --pec-accent: #0000b8;
+  --pec-accent-hover: #000080;
+  --pec-ok-bg: #b9f5c8;
+  --pec-ok-text: #003d0d;
+  --pec-ok-bar: #006622;
+  --pec-warn-bg: #fff1a0;
+  --pec-warn-text: #3d2800;
+  --pec-warn-border: #5c3c00;
+  --pec-bad-bg: #ffc7c0;
+  --pec-bad-text: #6e0000;
+  --pec-bad-border: #990000;
+  --pec-po-bar: #0000b8;
+}
+
+:root[data-theme="aero"] {
+  color-scheme: light;
+  --pec-bg: #e3f3fb;
+  --pec-surface: rgba(255, 255, 255, 0.84);
+  --pec-subtle: rgba(224, 244, 253, 0.88);
+  --pec-text: #0d2b45;
+  --pec-muted: #355f7d;
+  --pec-border: rgba(105, 172, 210, 0.78);
+  --pec-accent: #0a84c6;
+  --pec-accent-hover: #086ca3;
+  --pec-ok-bg: #c9f2c2;
+  --pec-ok-text: #1f6b14;
+  --pec-ok-bar: #2da44e;
+  --pec-warn-bg: #fff1b8;
+  --pec-warn-text: #7a5200;
+  --pec-warn-border: #b45309;
+  --pec-bad-bg: #ffd6d2;
+  --pec-bad-text: #a0261c;
+  --pec-bad-border: #dc2626;
+  --pec-po-bar: #0a84c6;
+}
+
+@layer base {
+  html, body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--pec-bg);
+    color: var(--pec-text);
+    margin: 0;
+    min-height: 100vh;
+  }
+
+  :root[data-theme="aero"] body {
+    background:
+      radial-gradient(circle at 10% 22%, rgba(255, 255, 255, 0.85) 0 18px, rgba(255, 255, 255, 0) 20px),
+      radial-gradient(circle at 88% 14%, rgba(255, 255, 255, 0.7) 0 10px, rgba(255, 255, 255, 0) 12px),
+      radial-gradient(circle at 76% 78%, rgba(255, 255, 255, 0.45) 0 30px, rgba(255, 255, 255, 0) 33px),
+      radial-gradient(ellipse 120% 45% at 50% 115%, #7fd24a 0, #58b836 35%, rgba(88, 184, 54, 0) 60%),
+      linear-gradient(180deg, #4fb0e6 0%, #9fd9f6 40%, #dff3fc 72%, #e8f8e0 100%);
+    background-attachment: fixed;
+  }
+
+  :root[data-theme="contrast"] button,
+  :root[data-theme="contrast"] input,
+  :root[data-theme="contrast"] select {
+    border-width: 2px;
+  }
+
+  :root[data-theme="contrast"] :focus-visible {
+    outline: 3px solid #0000b8;
+    outline-offset: 2px;
+  }
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+.pec-surface {
+  background-color: var(--pec-surface);
+  border-color: var(--pec-border);
+}
+
+.pec-subtle {
+  background-color: var(--pec-subtle);
+  border-color: var(--pec-border);
+}
+
+:root[data-theme="aero"] .pec-surface {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}

@@ -1,0 +1,6 @@
+{
+  "name": "PEC — Project Expense Control",
+  "description": "Control de gastos de proyecto listo para GitHub con paquetes descargables (.zip y .bat) para actualizaciones rápidas sin perder _Data ni Projects.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

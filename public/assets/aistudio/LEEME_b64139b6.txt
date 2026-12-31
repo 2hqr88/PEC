@@ -1,0 +1,138 @@
+﻿PEC - Project Expense Control  (V0.29.0)
+==========================================
+
+PEC es una herramienta individual para controlar gastos de proyecto (requisiciones, POs,
+cotizaciones, facturas y aprobacion SAP) con sus documentos PDF ordenados en carpetas.
+Reemplaza a las hojas de Excel. Funciona SIN internet y no necesita instalacion.
+
+
+1) INSTALACION (una sola vez)
+-----------------------------
+ 1. Descargue PEC_Instalador.zip. Si Windows lo marco como "descargado": clic derecho ->
+    Propiedades -> marque "Desbloquear" -> Aceptar.
+ 2. Clic derecho en el zip -> "Extraer todo..." -> Extraer (en cualquier lugar, por ejemplo el Escritorio).
+ 3. Dentro de la carpeta extraida haga doble clic en:  Instalar_PEC.bat
+    (Si Windows muestra "Windows protegio su PC": Mas informacion -> Ejecutar de todos modos.)
+ 4. Se abre una ventana: elija la carpeta donde quiere alojar PEC (su OneDrive, el disco S: u otra).
+    El instalador crea ahi una carpeta llamada PEC y el icono "PEC" en su Escritorio.
+ 5. Abra PEC con doble clic en el icono del Escritorio.
+    Se abre en su navegador (Edge o Chrome) como una ventana propia, sin barra de direcciones.
+ 6. Ya instalado, puede borrar la carpeta que extrajo del zip.
+
+
+2) PRIMER USO
+-------------
+ 1. Pulse "Connect OneDrive folder".
+ 2. Elija la carpeta PEC (la misma que contiene PEC.html). PEC creara dentro las carpetas
+    _Data y Projects.
+ 3. Como todavia no hay una PO entrenada, PEC mostrara un aviso: pulse OK y lo llevara a la
+    pantalla General Settings > PO Format. Pulse "Teach PEC with a sample PO", elija un PDF de
+    una de sus PO, haga clic en los valores (PO#, PR#, proveedor, moneda, Net Value) y guarde.
+ 4. Despues PEC crea su primera hoja de gastos. Llene Settings > Expense Sheet
+    (los campos con * son obligatorios) y use "+ New sheet" para crear mas hojas.
+
+REGLAS DE INICIO
+ - Si conecta una carpeta que no tiene una PO entrenada, PEC siempre le pedira entrenarla primero.
+   (La PO de muestra se guarda en _Data\PO_Format y la usan todas las hojas.)
+ - La primera vez que se abre PEC en un navegador, inicia en Ingles y con el tema Automatico
+   (sigue el tema de Windows). Puede cambiarlo en General Settings.
+
+Las siguientes veces: abra PEC desde el Escritorio. Si ve el boton "Reconnect: PEC", pulselo y
+acepte el permiso del navegador (si el navegador ofrece "Permitir en cada visita", eligalo).
+
+
+3) DONDE SE GUARDA TODO (dentro de la carpeta que conecto)
+----------------------------------------------------------
+  _Inbox\<Hoja>\                  PDFs de PO que deja Power Automate (PEC los importa)
+  _Data\projects.json              lista de hojas
+  _Data\PO_Format\                 PO de muestra y reglas de lectura (compartidas por todas las hojas)
+  Projects\<Hoja>\gastos.json      datos de la hoja
+  Projects\<Hoja>\Reports\        reportes en PDF
+  Projects\<Hoja>\Documents\      documentos de la hoja (CapEx, OpEx, Customer PO, CForm, WI...)
+  Projects\<Hoja>\<AAAAMMDD>-<####>_<PO#>\   una carpeta por gasto
+        Quotation\  PO\  Invoice\
+Para respaldar o mover todo, copie la carpeta PEC completa.
+Para compartir una sola hoja use el boton "Export Project" (genera un .zip) y "Import Project".
+
+
+4) ACTUALIZAR A UNA VERSION NUEVA
+---------------------------------
+Extraiga el nuevo PEC_Instalador.zip, ejecute Instalar_PEC.bat y elija la MISMA carpeta donde ya
+tiene PEC. El instalador actualiza solo los archivos del programa y NO toca las carpetas _Data
+ni Projects, donde estan sus datos.
+
+
+5) SI NO SE CREA EL ACCESO DIRECTO (acceso directo manual)
+-----------------------------------------------------------
+ - Opcion A: doble clic en Abrir_PEC.bat (abre PEC sin crear acceso directo).
+ - Opcion B: clic derecho en el Escritorio -> Nuevo -> Acceso directo, y en "Ubicacion" escriba
+   (ajuste la ruta de PEC.html a la suya):
+       "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --app="file:///S:/PEC/PEC.html"
+   Nombre: PEC. Luego, en Propiedades del acceso directo -> Cambiar icono -> elija PEC.ico.
+ - Opcion C: abra PEC.html directamente con Edge o Chrome.
+ - Si su empresa bloquea los archivos .bat o .ps1, use la Opcion B o C.
+
+
+6) SOLUCION DE PROBLEMAS
+------------------------
+ - "Could not connect the folder": no elija el Escritorio, Documentos ni la raiz de un disco.
+   Elija la carpeta PEC o cree una subcarpeta (por ejemplo S:\PEC).
+ - Los PDF no se ven en pantalla: use el boton "Download" de la ventana del visor.
+ - La PO no se lee: el PDF debe tener texto (no ser una imagen escaneada). Si el formato de sus
+   PO cambia, use General Settings > PO Format > "Teach PEC with a sample PO".
+ - Necesita Windows 10/11 y Microsoft Edge o Google Chrome actualizados.
+
+
+7) RECOMENDACIONES
+------------------
+ - Use PEC en una sola PC a la vez sobre la misma carpeta (OneDrive puede crear copias en conflicto).
+ - En OneDrive, active "Mantener siempre en este dispositivo" en la carpeta PEC.
+ - Evite rutas muy largas (Windows tiene un limite de 260 caracteres).
+ - El idioma y el tema (Automatico, Alto contraste, Oscuro, Claro, Frutiger Aero) se eligen en General Settings
+   y se guardan por navegador.
+
+
+7b) POs POR CORREO (Power Automate + OneDrive)  - nuevo en V0.20.0
+--------------------------------------------------------------------
+ Reenvie el correo de la PO con el asunto "PO# <hoja>" (ejemplo: PO# F-150). Un flujo de
+ Power Automate guarda el PDF en _Inbox\<hoja>\ de la carpeta PEC; OneDrive lo sincroniza y
+ PEC crea el gasto en esa hoja con los datos de la PO, guarda el PDF en su carpeta y marca la
+ fila con "Review". Complete Line, Activity y comentarios con Edit > Save.
+ PEC revisa _Inbox al abrir, al volver a la ventana, cada 5 minutos y con el boton "Email POs".
+ Lo que no se pudo importar queda en _Inbox\_Not imported\.
+ El globo rojo sobre "Email POs" cuenta los PDF que esperan porque su hoja aun no existe.
+ El icono de copiar junto al nombre de la hoja copia el asunto listo: "PO# <hoja>".
+ Como crear el flujo: vea Guia_Power_Automate_PEC.txt.
+
+
+8) HISTORIAL RESUMIDO
+---------------------
+ Instalador: Instalar_PEC.bat pregunta donde alojar PEC y crea el acceso directo.
+ V0.29.0  Pie de pagina: "Developer: 2HQR88" (ES: "Desarrollador: 2HQR88").
+ V0.28.0  Logo final de la pantalla principal (recuadro "PEC" con barra azul/verde). Acceso directo,
+          ventana y barra de tareas usan el logo de la carpeta (PEC.ico).
+ V0.27.0  Logo horizontal "PEC / Project Expense Control" en la pantalla principal; version, fecha de
+          lanzamiento (AAAAMMDD) y "Developer: 2HQR88" al pie, abajo a la derecha.
+ V0.26.0  Logo nuevo de PEC (carpeta + barra azul/verde) en la pestana, ventana, acceso directo y junto a la version.
+ V0.25.0  Dashboard y Reporte PDF tambien separan Net Value with PO / Net Value Invoiced (barras y %).
+ V0.24.0  Net Value dividido: "Net Value with PO" y "Net Value Invoiced" (pasa al aprobar en SAP),
+          cada uno con su % del autorizado; boton Save a la derecha con aviso "Saved" a su izquierda.
+ V0.23.0  Settings > Documents: biblioteca de documentos de la hoja (subir, ver, descargar, eliminar);
+          Dashboard: CapEx/OpEx ID y WBS por linea con boton de copiar.
+ V0.22.0  Icono de PEC en la ventana/barra de tareas y junto a la version; tema "Frutiger Aero";
+          icono de copiar mas pequeno.
+ V0.21.0  Boton "Email POs" entre Report y Export CSV, con globo rojo de PDFs en espera (sin hoja);
+          icono de copiar junto al nombre de la hoja (copia "PO# <hoja>"); Line "Pending" en gastos de correo.
+ V0.20.0  POs por correo: importa los PDF de _Inbox\<hoja> (Power Automate), marca "Review",
+          filtro "Pending review" y boton "Email POs".
+ V0.19.0  Aviso de PO de muestra al conectar una carpeta nueva; inicio en Ingles y tema Automatico.
+ V0.18.0  Funciona sin internet (lector de PDF y reporte incluidos). Paquete con acceso directo.
+ V0.17.x  Nueva distribucion de botones; Report y Export CSV junto al nombre de la hoja.
+ V0.16.0  Temas: Automatico, Alto contraste, Oscuro y Claro.
+ V0.15.0  "Actual Spend" ahora es "Net Value"; nuevo orden del encabezado.
+ V0.14.0  General Settings en tarjetas; busqueda y filtros a la derecha.
+ V0.13.0  General Settings (idioma, formato de PO, tema); tipos de cambio en un solo cuadro.
+ V0.12.0  Campos obligatorios; CapEx ID y OpEx ID; aviso de cambios sin guardar.
+ V0.11.x  Carpetas _Data y Projects; PO de muestra; lineas con WBS, CTN y Centro de Costos.
+ V0.10.0  Papelera dentro de Settings; exportar/importar hoja completa en .zip.
+ V0.9.0   Settings en tarjetas. V0.8.x lectura de PO. V0.7.x idioma. V0.6.x carpetas por gasto.

@@ -1,0 +1,84 @@
+name: Build and Release PEC
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build web app
+        env:
+          VITE_GITHUB_REPO: ${{ github.repository }}
+        run: npm run build
+
+      - name: Prepare PEC_Instalador.zip
+        shell: bash
+        run: |
+          mkdir -p release_pkg
+          cp public/assets/aistudio/PEC_3c6f3fd7.html release_pkg/PEC.html
+          cp public/PEC.ico release_pkg/PEC.ico
+          cp scripts/Instalar_PEC.bat release_pkg/Instalar_PEC.bat
+          cp scripts/Abrir_PEC.bat release_pkg/Abrir_PEC.bat
+          cp scripts/Actualizar_PEC.bat release_pkg/Actualizar_PEC.bat
+          sed -i "s|TU-USUARIO/TU-REPO|${GITHUB_REPOSITORY}|g; s|2hqr88/PEC|${GITHUB_REPOSITORY}|g" release_pkg/PEC.html
+          sed -i "s|TU-USUARIO/TU-REPO|${GITHUB_REPOSITORY}|g; s|2hqr88/PEC|${GITHUB_REPOSITORY}|g" release_pkg/Actualizar_PEC.bat
+          cp public/assets/aistudio/LEEME_b64139b6.txt release_pkg/LEEME.txt
+          cp public/assets/aistudio/Guia_Power_Automate_PEC_c3a39ca2.txt release_pkg/Guia_Power_Automate_PEC.txt
+          cp CHANGELOG.md release_pkg/CHANGELOG.md
+          cd release_pkg && zip -r ../PEC_Instalador.zip . && cd ..
+          cp release_pkg/PEC.html ./PEC.html
+          cp release_pkg/PEC.ico ./PEC.ico
+          cp release_pkg/Actualizar_PEC.bat ./Actualizar_PEC.bat
+          cd dist && zip -r ../PEC_Web_Dist.zip . && cd ..
+
+      - name: Read app version
+        id: pkg
+        run: echo "version=$(node -p \"require('./package.json').version\")" >> "$GITHUB_OUTPUT"
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: PEC-packages
+          path: |
+            PEC_Instalador.zip
+            PEC_Web_Dist.zip
+            PEC.html
+            PEC.ico
+            Actualizar_PEC.bat
+
+      - name: Publish latest GitHub Release
+        if: github.event_name == 'push'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'latest' }}
+          name: "PEC V${{ steps.pkg.outputs.version }}"
+          body: |
+            PEC **V${{ steps.pkg.outputs.version }}** — paquete actualizado automáticamente desde `${{ github.sha }}`.
+            - Descarga **PEC_Instalador.zip** (incluye `PEC.ico` HD multi-resolución y `CHANGELOG.md`).
+            - Actualiza directamente desde **Configuración general → Actualizaciones** dentro de la aplicación, o con **Actualizar_PEC.bat** sin tocar `_Data`, `Projects` ni `_Inbox`.
+          files: |
+            PEC_Instalador.zip
+            PEC_Web_Dist.zip
+            PEC.html
+            PEC.ico
+            Actualizar_PEC.bat
+          make_latest: "true"
