@@ -106,6 +106,40 @@ dialog{border:1px solid var(--bd);border-radius:10px;background:var(--card);colo
 :root[data-theme="aero"] #ptabs button{background:rgba(255,255,255,.55)}:root[data-theme="aero"] #ptabs button.on{background:rgba(255,255,255,.9);border-bottom-color:transparent}
 :root[data-theme="aero"] .app,:root[data-theme="aero"] h1{text-shadow:0 1px 0 rgba(255,255,255,.8)}
 :root[data-theme="aero"] .lopt.sel{background:linear-gradient(180deg,#e9f8ff,#c7e9fa)!important}
+
+.pec-man-wrap{max-width:880px;margin:0 auto}
+.pec-man-bar{display:flex;justify-content:flex-end;margin-bottom:12px}
+.pec-manual-doc{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:30px 34px;box-shadow:0 4px 18px rgba(15,23,42,.06)}
+.pec-man-head{display:flex;align-items:center;gap:18px;flex-wrap:wrap;border-bottom:2px solid var(--ac);padding-bottom:18px}
+.pec-man-kicker{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ac)}
+.pec-man-title{margin:2px 0 4px;font-size:26px;font-weight:800;line-height:1.15}
+.pec-man-sub{margin:0;font-size:13px;color:var(--mut)}
+.pec-man-toc{margin-top:20px;padding:14px 16px;border:1px solid var(--bd);border-radius:12px;background:var(--bg)}
+.pec-man-toc-t{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+.pec-man-toc-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px 12px}
+.pec-man-toc-g a{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--tx);text-decoration:none;padding:4px 6px;border-radius:6px}
+.pec-man-toc-g a:hover{background:var(--card);color:var(--ac)}
+.pec-man-num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:7px;background:var(--ac);color:#fff;font:800 11px/1 ui-monospace,monospace;flex:none}
+.pec-man-num-sm{font:800 11px/1 ui-monospace,monospace;color:var(--ac)}
+.pec-man-sec{margin-top:16px;border:1px solid var(--bd);border-radius:12px;padding:18px 20px;background:var(--card)}
+.pec-man-sec h3{margin:0;display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700}
+.pec-man-sec p{margin:8px 0 10px;font-size:13px;color:var(--mut);line-height:1.45}
+.pec-man-sec ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.pec-man-sec li{display:flex;align-items:flex-start;gap:9px;font-size:13px;line-height:1.48}
+.pec-man-sec li::before{content:"";width:6px;height:6px;border-radius:99px;background:#16a34a;margin-top:7px;flex:none}
+.pec-man-tip{margin-top:12px;padding:9px 12px;border-left:4px solid var(--ac);border-radius:6px;background:var(--bg);font-size:12px;line-height:1.45}
+.pec-man-foot{margin-top:26px;padding-top:12px;border-top:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font:600 12px/1.3 ui-monospace,monospace;color:var(--mut)}
+@media print{
+  @page{size:letter;margin:14mm 14mm 18mm 14mm}
+  body{background:#fff!important;color:#141a24!important;padding:0!important;margin:0!important}
+  header,#pecFoot,#mainArea,.vbar,.pec-no-print,#toast,dialog{display:none!important}
+  #gen,#genView,#genManualView{display:block!important}
+  .pec-man-wrap{max-width:none!important}
+  .pec-manual-doc{border:none!important;box-shadow:none!important;padding:0!important;background:#fff!important}
+  .pec-man-sec{break-inside:avoid;page-break-inside:avoid;border-color:#d9dde5!important;background:#fff!important}
+  .pec-man-toc,.pec-man-tip{background:#f6f7f9!important;border-color:#d9dde5!important}
+  .pec-man-foot{position:fixed;left:0;right:0;bottom:0;background:#fff!important;border-top:1px solid #d9dde5!important;padding-top:6px!important}
+}
 </style></head><body>
 <header><div class="brand" title="Project Expense Control"><svg viewBox="0 0 230 100" width="124" height="54" role="img" aria-label="PEC - Project Expense Control"><rect x="2.25" y="2.25" width="225.5" height="95.5" rx="16" fill="#f6f7f9" stroke="#1f5fbf" stroke-width="4.5"/><text x="24" y="46" fill="#1f5fbf" style="font:700 38px Segoe UI,Arial,sans-serif">PEC</text><rect x="24" y="56" width="109" height="8" rx="4" fill="#1f5fbf"/><rect x="133" y="56" width="73" height="8" rx="4" fill="#2e9e5b"/><text x="24" y="84" textLength="182" lengthAdjust="spacingAndGlyphs" fill="#334155" style="font:500 15px Segoe UI,Arial,sans-serif">Project Expense Control</text></svg></div>
 <div class="hrow"><button id="bCon" class="p">Connect OneDrive folder</button> <button id="bGen">General Settings</button> <button id="bUpd" title="Refresh PEC" aria-label="Refresh PEC" style="padding:6px 9px;align-self:stretch;justify-content:center"></button></div>
@@ -185,7 +219,7 @@ dialog{border:1px solid var(--bd);border-radius:10px;background:var(--card);colo
 <button type="button" class="tile" data-gview="docs"><span class="tic" data-i="gdocs"></span><b>PEC Documentation</b><span class="ts">Guides and user manual for PEC</span></button>
 <div class="tile static"><span class="tic" data-i="lang"></span><b>Language</b><div class="opts"><button type="button" class="lopt" id="lgEn"></button><button type="button" class="lopt" id="lgEs"></button></div></div>
 <div class="tile static"><span class="tic" data-i="theme"></span><b>Theme</b><div class="opts g2"><button type="button" class="lopt" id="thA"></button><button type="button" class="lopt" id="thC"></button><button type="button" class="lopt" id="thD"></button><button type="button" class="lopt" id="thL"></button><button type="button" class="lopt" id="thF" style="grid-column:1/-1"></button></div></div>
-<div class="tile static" id="updTile"><span class="bdg" id="updBdg" hidden>!</span><span class="tic" data-i="upd"></span><b>Updates</b><div class="ts" id="updCur">Installed version: V0.33.3</div><div class="ts" id="updLoc" hidden style="font-size:11px;opacity:.78;word-break:break-all;max-width:260px"></div><div class="ts" id="updAvail" style="font-weight:600">Checking for updates…</div><div class="opts" style="width:100%;max-width:260px"><button type="button" class="lopt p" id="updGo" disabled style="flex:1;justify-content:center">Update</button><button type="button" class="lopt p" id="updRestart" hidden style="flex:1;justify-content:center;background:#2e7d32;border-color:#2e7d32;color:#fff">Restart PEC</button></div><div class="opts" style="width:100%;flex-wrap:wrap;justify-content:center"><button type="button" class="s" id="updChk">Check now</button><button type="button" class="s" id="updFromFile">From file</button><button type="button" class="s" id="updHist">Version history</button></div></div>
+<div class="tile static" id="updTile"><span class="bdg" id="updBdg" hidden>!</span><span class="tic" data-i="upd"></span><b>Updates</b><div class="ts" id="updCur">Installed version: V0.34.0</div><div class="ts" id="updLoc" hidden style="font-size:11px;opacity:.78;word-break:break-all;max-width:260px"></div><div class="ts" id="updAvail" style="font-weight:600">Checking for updates…</div><div class="opts" style="width:100%;max-width:260px"><button type="button" class="lopt p" id="updGo" disabled style="flex:1;justify-content:center">Update</button><button type="button" class="lopt p" id="updRestart" hidden style="flex:1;justify-content:center;background:#2e7d32;border-color:#2e7d32;color:#fff">Restart PEC</button></div><div class="opts" style="width:100%;flex-wrap:wrap;justify-content:center"><button type="button" class="s" id="updChk">Check now</button><button type="button" class="s" id="updFromFile">From file</button><button type="button" class="s" id="updHist">Version history</button></div></div>
 </div></div>
 <div id="genView" hidden><div id="genPoView" class="vp"><div class="pogrid">
 <div>
@@ -198,7 +232,7 @@ dialog{border:1px solid var(--bd);border-radius:10px;background:var(--card);colo
 </div>
 <div><div class="mu" style="font-size:12px;margin-bottom:6px">Sample PO used for training</div>
 <div class="poprev"><iframe id="poFrame" hidden></iframe><div id="poNone" class="mu">No sample PO stored yet</div></div></div>
-</div></div><div id="genDocsView" hidden><div class="board"><div class="tile static" aria-disabled="true" style="opacity:.9"><span class="tic" data-i="manual"></span><b>Manual</b><span class="ts">User guide — coming soon</span></div></div></div></div>
+</div></div><div id="genDocsView" hidden><div class="board"><button type="button" class="tile" id="btnOpenManual" data-gview="manual"><span class="tic" data-i="manual"></span><b>Manual</b><span class="ts">Complete guide to using PEC</span></button></div></div><div id="genManualView" hidden></div></div>
 </div>
 
 <dialog id="pv" style="width:94vw;height:94vh;max-width:none;padding:0"><div style="display:flex;flex-direction:column;height:100%">
@@ -234,7 +268,8 @@ dialog{border:1px solid var(--bd);border-radius:10px;background:var(--card);colo
 <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" id="fCancel">Cancel</button><button class="p" id="fOk" value="ok">Save</button></div></form></dialog>
 
 <script>
-const VERSION='0.33.3',RELEASE='20261231',DEVELOPER='2HQR88';
+/* MANDATORY RULE: Every time PEC is updated, update BOTH manuals (src/components/ManualView.tsx and renderManual below) + MANUAL_DATE. */
+const VERSION='0.34.0',RELEASE='20261231',MANUAL_DATE='2026-12-31',DEVELOPER='2HQR88';
 const SV='<svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">';
 const EYE=SV+'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
 const EYEOFF=SV+'<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
@@ -270,7 +305,7 @@ const FL='<svg class="fl" viewBox="0 0 22 15" width="22" height="15" style="bord
 const FLAG_US=FL+'<rect width="22" height="15" fill="#fff"/>'+[0,2,4,6].map(i=>`<rect y="${i*15/7}" width="22" height="${15/7}" fill="#c8102e"/>`).join('')+'<rect width="10" height="8.6" fill="#1b3f94"/>'+[2,5,8].map(x=>[1.8,4.3,6.8].map(y=>`<circle cx="${x}" cy="${y}" r=".7" fill="#fff"/>`).join('')).join('')+'<rect width="22" height="15" fill="none" stroke="rgba(0,0,0,.25)"/></svg>';
 const FLAG_MX=FL+'<rect width="7.4" height="15" fill="#006847"/><rect x="7.3" width="7.4" height="15" fill="#fff"/><rect x="14.6" width="7.4" height="15" fill="#ce1126"/><circle cx="11" cy="7.5" r="2" fill="#8a6d3b"/><circle cx="11" cy="7.5" r="1" fill="#2e7d32"/><rect width="22" height="15" fill="none" stroke="rgba(0,0,0,.25)"/></svg>';
 const ES=Object.assign(Object.create(null),{
-'PEC Documentation':'Documentación de PEC','Guides and user manual for PEC':'Guías y manual de uso de PEC','Manual':'Manual','User guide — coming soon':'Guía de uso — próximamente',
+'PEC Documentation':'Documentación de PEC','Guides and user manual for PEC':'Guías y manual de uso de PEC','Manual':'Manual','User guide — coming soon':'Guía de uso — próximamente','Complete guide to using PEC':'Guía completa de uso de PEC',
 'Connect OneDrive folder':'Conectar carpeta de OneDrive','Report':'Reporte','Export Project':'Exportar proyecto','Import Project':'Importar proyecto','Export CSV':'Exportar CSV','Dark theme':'Tema oscuro','Light theme':'Tema claro',
 'Open this file in Microsoft Edge or Google Chrome and click':'Abre este archivo en Microsoft Edge o Google Chrome y haz clic en',
 '. Choose the PEC folder (the one that contains this file), or any other folder in your OneDrive or network drive. Each expense sheet gets its own subfolder inside Projects, with one folder per expense item (Quotation, PO and Invoice); shared data such as the PO format is kept in _Data.':'. Elige la carpeta PEC (la que contiene este archivo), o cualquier otra carpeta de tu OneDrive o unidad de red. Cada hoja de gastos tendrá su propia subcarpeta dentro de Projects, con una carpeta por cada gasto (Quotation, PO e Invoice); los datos compartidos, como el formato de PO, se guardan en _Data.',
@@ -381,11 +416,156 @@ function applyLang(){
       const out=lang==='es'?trText(el[k]):el[k];if(v!==out)el.setAttribute(a,out);el[k2]=out}}
   finally{if(typeof obs!=='undefined'&&obs)obs.takeRecords();applying=false}}
 let obs=null;
-function setGenView(v){$('#genBoard').hidden=!!v;$('#genView').hidden=!v;$('#genPoView').hidden=v!=='po';$('#genDocsView').hidden=v!=='docs';$('#gTitle').textContent=v==='po'?'PO Format':v==='docs'?'PEC Documentation':'General Settings';if(v==='po')drawPOView()}
+
+function renderManual(){
+  const box=$('#genManualView');if(!box)return;
+  const es=lang==='es';
+  const S=[
+    {id:'start',n:'01',t:es?'Inicio y estructura de carpetas':'Getting Started & Folder Structure',
+      p:es?'PEC guarda toda la información de forma local dentro de la carpeta que conectes (por ejemplo, OneDrive o una unidad de red).':'PEC stores all your projects locally inside the folder you connect (for example, OneDrive or a shared network drive).',
+      b:es?[
+        'Abre PEC en Microsoft Edge o Google Chrome y haz clic en "Conectar carpeta de OneDrive" para elegir tu carpeta PEC.',
+        'PEC crea y administra automáticamente tres carpetas de datos: _Data (configuración compartida y formato de PO), Projects (una subcarpeta por hoja) e _Inbox (POs recibidas por correo).',
+        'Nunca borres, renombres ni muevas archivos dentro de _Data, Projects o _Inbox; las actualizaciones jamás modifican esas carpetas.',
+        'En Windows, abre PEC desde Abrir_PEC.bat o el acceso directo del escritorio (PEC.lnk) para usarlo en ventana dedicada con el icono HD.'
+      ]:[
+        'Open PEC in Microsoft Edge or Google Chrome and click "Connect OneDrive folder" to choose your PEC folder.',
+        'PEC automatically creates and maintains three data folders: _Data (shared settings and PO format), Projects (one subfolder per expense sheet), and _Inbox (incoming PO PDFs from email).',
+        'Never delete, rename, or manually move files inside _Data, Projects, or _Inbox — updates never touch those folders.',
+        'On Windows, launch PEC from Abrir_PEC.bat or your Desktop shortcut (PEC.lnk) for a clean app window with the HD PEC icon.'
+      ],
+      tip:es?'Procura mantener una sola carpeta de instalación activa en tu equipo para evitar confusiones con OneDrive.':'Keep only one active PEC installation folder on your PC to avoid confusion when syncing OneDrive.'},
+    {id:'tabs',n:'02',t:es?'Hojas de proyecto y menú principal':'Project Sheets & Main Menu',
+      p:es?'Cada proyecto tiene su propia pestaña. Usa la barra de menú con botones con borde para cambiar entre vistas.':'Each project has its own sheet tab. Use the prominent bordered menu bar to switch smoothly between views.',
+      b:es?[
+        'Haz clic en "+ Nueva hoja" para crear un proyecto con su propia carpeta, presupuesto, líneas y configuración.',
+        'Gastos: tabla diaria de captura, indicadores KPI, filtros, PDFs adjuntos y estatus de aprobación.',
+        'Tablero: resumen visual de Valor Neto con PO vs. Facturado vs. Autorizado por línea de ensamble.',
+        'Configuración: ajustes propios de la hoja (datos del proyecto, monedas, tipos de cambio, líneas, Documentos y Papelera).',
+        'Botones superiores derechos: Configuración general (Formato de PO, Documentación, Idioma, Tema, Actualizaciones) y Recargar PEC (solo recarga los datos de la carpeta conectada).'
+      ]:[
+        'Click "+ New sheet" to create a new project expense sheet with its own folder, budget, lines, and settings.',
+        'Expenses: daily capture table, KPI strip, filters, PDF attachments, and approval status.',
+        'Dashboard: visual summary of Net Value with PO vs. Invoiced vs. Authorized, broken down by Assy Line.',
+        'Settings: sheet-level configuration (project metadata, currencies, exchange rates, Assy Lines, Documents, and Trash).',
+        'Top-right icons: General Settings (PO Format, Documentation, Language, Theme, Updates) and the Refresh PEC icon (reloads current folder data without checking software updates).'
+      ]},
+    {id:'expenses',n:'03',t:es?'Tabla de gastos y manejo de PDFs':'Expenses Table & PDFs',
+      p:es?'Controla cada compra desde la cotización hasta la aprobación SAP con conversión automática de moneda y alertas.':'Track every purchase from quotation to SAP approval with automatic currency conversion and instant alerts.',
+      b:es?[
+        'Haz clic en "Nuevo gasto" para capturar Estación/Línea, Proveedor, Actividad, Valor Neto (sin impuestos), moneda (USD/EUR/MXN), PR# y PO#.',
+        'Arrastra y suelta PDFs directamente sobre las celdas de Cotización, PO# o Factura — o usa "+ PDF". Al subir el PDF de la PO, PEC lee automáticamente el PO# y sus datos.',
+        'Haz clic en cualquier nombre de Línea / Estación subrayado (ej. Sta05) para ver su pop-up con WBS, CTN y Centro de Costos / Orden Interna, cada uno con botón Copiar.',
+        'Aprobación SAP muestra fecha y hora (HH:MM) en dos renglones compactos. Cuando exista factura adjunta, cambia el estado a "Sí" para registrar la aprobación.',
+        'Usa el buscador y los filtros (Estaciones/Líneas, PO sin factura, Facturado, PR sin PO, Sin PO, Alertas vencidas y Pendiente de revisión).',
+        'Los resaltados en rojo avisan sobre PR#/PO# duplicados o POs sin factura con 15 o más días.'
+      ]:[
+        'Click "New Expense" to capture Station/Line, Supplier, Activity, Net Value (without tax), currency (USD/EUR/MXN), PR#, and PO#.',
+        'Drag and drop PDFs directly onto Quotation, PO#, or Invoice cells — or click "+ PDF" to browse. Dropping a PO PDF automatically reads the PO# and details using your trained format.',
+        'Click any underlined Line / Station name (e.g., Sta05) to open its details pop-up showing saved WBS, CTN, and Cost Center / Internal Order, each with a one-click Copy button.',
+        'SAP Approval shows the exact approval date and HH:MM time in two compact lines. Once an invoice PDF is attached, change the status to "Yes" to stamp the approval.',
+        'Use the search box and filters (Stations/Lines, PO without invoice, Invoiced, PR without PO, No PO, Overdue alerts, Pending review) to find records immediately.',
+        'Red highlights warn about duplicate PR#/PO# numbers or POs without an invoice after 15+ days.'
+      ]},
+    {id:'dashboard',n:'04',t:es?'Tablero, exportaciones y respaldos':'Dashboard, Exports & Backups',
+      p:es?'Monitorea el avance del presupuesto en tiempo real y comparte reportes claros con tu equipo.':'Monitor budget consumption in real time and share clean reports with your team.',
+      b:es?[
+        'La barra de progreso apilada compara el presupuesto Autorizado frente al Valor Neto con PO (azul) y Facturado (verde).',
+        'Usa el icono de copiar junto a CapEx ID, OpEx ID, RFC o cualquier WBS para copiar el código al portapapeles.',
+        'Exportar CSV genera la lista lista para abrir en Excel. Reporte crea un resumen imprimible que puedes guardar como PDF.',
+        'Exportar proyecto empaqueta la hoja activa y todos sus PDFs en un respaldo; Importar proyecto lo restaura de forma segura.'
+      ]:[
+        'The stacked progress bar compares Authorized budget against Net Value with PO (blue) and Net Value Invoiced (green).',
+        'Click the copy icon next to CapEx ID, OpEx ID, RFC, or any WBS in the table to copy the code straight to your clipboard.',
+        'Export CSV opens your expense list cleanly in Excel. Report generates a formatted printable summary you can save as PDF.',
+        'Export Project bundles the active sheet and all its PDFs into a single backup archive; Import Project restores it safely as a sheet.'
+      ]},
+    {id:'sheet-settings',n:'05',t:es?'Configuración del proyecto':'Project Settings',
+      p:es?'Personaliza cada hoja de forma independiente sin afectar a los demás proyectos.':'Customize every sheet independently without affecting other projects.',
+      b:es?[
+        'Hoja de gastos: nombre del proyecto, Líder, Número de proyecto, RFC, IDs CapEx/OpEx, moneda base, tipos de cambio, Autorizado y Pronóstico opcional.',
+        'Líneas / Estaciones: agrega, renombra o quita líneas (máx. 20 caracteres) y asigna WBS, CTN y Centro de Costos / Orden Interna.',
+        'Documentos: adjunta archivos de referencia (CapEx, OpEx, PO de cliente, CForm, WI, etc.) guardados dentro de la carpeta del proyecto.',
+        'Papelera: los gastos eliminados se guardan aquí primero para poder restaurarlos antes de borrarlos definitivamente.'
+      ]:[
+        'Expense Sheet: project name, Leader, Project number, RFC, CapEx/OpEx IDs, base investment currency, exchange rates, Authorized amount, and optional Forecast.',
+        'Lines / Stations: add, rename, or remove Assy Lines (up to 20 characters each) and assign WBS, CTN, and Cost Center / Internal Order.',
+        'Documents: attach reference files (CapEx, OpEx, Customer PO, CForm, WI, etc.) stored inside the project folder.',
+        'Trash: deleted expenses are moved here first so you can restore them anytime before permanently removing them.'
+      ]},
+    {id:'general',n:'06',t:es?'Configuración general y formato de PO':'General Settings & PO Format',
+      p:es?'Opciones globales que aplican a todas las hojas dentro de PEC.':'Global options that apply across all sheets in PEC.',
+      b:es?[
+        'Formato de PO: sube una PO PDF de ejemplo y haz clic en cada campo (PO#, PR#, Proveedor, Moneda, Valor Neto) para enseñarle a PEC el diseño de tu empresa.',
+        'Documentación de PEC: abre este manual de uso en español o inglés, listo para imprimir o guardar como PDF.',
+        'Idioma: cambia al instante toda la interfaz y este manual entre español e inglés.',
+        'Tema: elige Automático, Alto contraste, Claro, Oscuro o Frutiger Aero.',
+        'Actualizaciones: ubicada después de Tema con icono de descarga en la nube para distinguirla claramente del botón Recargar del encabezado.'
+      ]:[
+        'PO Format: upload one sample PO PDF and click each field (PO#, PR#, Supplier, Currency, Net Value) to teach PEC your company layout.',
+        'PEC Documentation: opens this user manual, ready to read in English or Spanish and print/save as PDF.',
+        'Language: switches the entire interface and manual immediately between English and Spanish.',
+        'Theme: choose Automatic, High contrast, Light, Dark, or Frutiger Aero.',
+        'Updates: placed after Theme with a cloud-download icon to separate software updates from the header Refresh button.'
+      ]},
+    {id:'updates',n:'07',t:es?'Actualizaciones, respaldos e historial':'Updates, Safety Backups & Version History',
+      p:es?'PEC consulta GitHub para detectar versiones nuevas y protege tus datos y la ubicación de instalación en cada actualización.':'PEC checks GitHub for newer releases and protects your data and installation folder during every update.',
+      b:es?[
+        'Abre Configuración general → Actualizaciones para ver tu versión instalada, la ruta exacta que estás ejecutando y si hay una versión nueva disponible.',
+        'Haz clic en "Actualizar" para descargar el último PEC.html. Se crea un respaldo automático (PEC.html.bak) y nunca se tocan _Data, Projects ni _Inbox.',
+        'Protección de ubicación: si la carpeta conectada no coincide con la copia que abriste (incluso si ambas se llaman "PEC"), PEC se detiene y te deja elegir la carpeta correcta.',
+        'Usa "Desde archivo" para instalar manualmente un PEC.html o PEC_Instalador.zip, e "Historial" para consultar los cambios de cada versión.',
+        'Al terminar, pulsa "Reiniciar PEC" para cargar la nueva versión.'
+      ]:[
+        'Open General Settings → Updates to see your installed version, the exact folder currently running, and whether a newer version is available.',
+        'Click "Update" to download the latest PEC.html. A safety backup (PEC.html.bak) is created automatically, and _Data, Projects, and _Inbox are never touched.',
+        'Location protection: if the connected folder does not match the exact copy you opened (even when two folders are both named "PEC"), PEC stops and lets you pick the right folder before overwriting.',
+        'Use "From file" to apply a downloaded PEC.html or PEC_Instalador.zip manually, and "Version history" to read release notes for every version.',
+        'After updating, click "Restart PEC" to load the newly installed version.'
+      ]},
+    {id:'inbox',n:'08',t:es?'Bandeja de POs desde correo (_Inbox)':'Email PO Inbox (_Inbox)',
+      p:es?'Importa automáticamente las POs en PDF guardadas por Power Automate hacia tus hojas de proyecto.':'Automatically import PO PDFs saved by Power Automate into your project sheets.',
+      b:es?[
+        'Cuando tu regla de correo guarda PDFs dentro de _Inbox, PEC los detecta automáticamente y muestra un contador en la barra.',
+        'Haz clic en "POs de correo" para revisar cada PDF, confirmar los datos leídos y asignarlo a un gasto de proyecto.',
+        'Consulta Guia_Power_Automate_PEC.txt dentro del paquete instalador para configurar el flujo Outlook → OneDrive.'
+      ]:[
+        'When your email rule saves PDFs into the _Inbox folder, PEC detects them automatically and displays a badge counter.',
+        'Click "Email POs" to review each PDF, verify the extracted fields, and assign it directly to a project expense.',
+        'Refer to Guia_Power_Automate_PEC.txt inside the installer package to configure the Outlook → OneDrive flow.'
+      ]},
+    {id:'tips',n:'09',t:es?'Atajos y buenas prácticas':'Shortcuts & Best Practices',
+      p:es?'Recomendaciones prácticas para mantener tu control de gastos rápido, ordenado y confiable.':'Small habits that keep your project expense tracking fast, clean, and reliable.',
+      b:es?[
+        'Presiona Esc para cerrar pop-ups, tarjetas de detalle de línea o ventanas abiertas al instante.',
+        'Usa Imprimir / Guardar como PDF en este manual para generar un PDF con el logo oficial, la versión y la fecha de emisión.',
+        'Espera a que OneDrive termine de sincronizar antes de cerrar tu equipo si compartes la carpeta entre varias computadoras.',
+        'Exporta un respaldo del proyecto antes de revisiones importantes de presupuesto o entregas.'
+      ]:[
+        'Press Esc to close pop-ups, line detail cards, or open dialogs immediately.',
+        'Use Print / Save as PDF in this manual to generate a shareable PDF copy with the PEC logo, version, and issue date.',
+        'Wait for OneDrive sync to show the green checkmark before closing your laptop when sharing a project folder across computers.',
+        'Export a Project backup before major budget reviews or handovers.'
+      ]}
+  ];
+  const logo='<svg viewBox="0 0 230 100" width="136" height="59" role="img" aria-label="PEC - Project Expense Control" style="flex:none"><rect x="2.25" y="2.25" width="225.5" height="95.5" rx="16" fill="#f6f7f9" stroke="#1f5fbf" stroke-width="4.5"/><text x="24" y="46" fill="#1f5fbf" style="font:800 38px Segoe UI,Arial,sans-serif">PEC</text><rect x="24" y="56" width="109" height="8" rx="4" fill="#1f5fbf"/><rect x="133" y="56" width="73" height="8" rx="4" fill="#16a34a"/><text x="24" y="84" textLength="182" lengthAdjust="spacingAndGlyphs" fill="#334155" style="font:600 15px Segoe UI,Arial,sans-serif">Project Expense Control</text></svg>';
+  box.innerHTML=`<div class="pec-man-wrap">
+    <div class="pec-man-bar pec-no-print"><button type="button" class="p" id="btnPrintManual">${es?'Imprimir / Guardar como PDF':'Print / Save as PDF'}</button></div>
+    <article class="pec-manual-doc">
+      <div class="pec-man-head">${logo}<div><div class="pec-man-kicker">${es?'Documentación oficial':'Official documentation'}</div><h2 class="pec-man-title">${es?'Manual de uso de PEC':'PEC User Manual'}</h2><p class="pec-man-sub">${es?'Guía práctica para administrar presupuestos, POs, facturas y reportes.':'Practical guide to managing budgets, POs, invoices, and reports.'}</p></div></div>
+      <nav class="pec-man-toc"><div class="pec-man-toc-t">${es?'Contenido':'Contents'}</div><div class="pec-man-toc-g">${S.map(s=>`<a href="#pman-${s.id}"><span class="pec-man-num-sm">${s.n}</span><span>${esc(s.t)}</span></a>`).join('')}</div></nav>
+      ${S.map(s=>`<section class="pec-man-sec" id="pman-${s.id}"><h3><span class="pec-man-num">${s.n}</span><span>${esc(s.t)}</span></h3><p>${esc(s.p)}</p><ul>${s.b.map(x=>`<li><span>${esc(x)}</span></li>`).join('')}</ul>${s.tip?`<div class="pec-man-tip"><strong>${es?'Recomendación: ':'Tip: '}</strong>${esc(s.tip)}</div>`:''}</section>`).join('')}
+      <div class="pec-man-foot"><span>${es?'Manual correspondiente a PEC V':'Manual for PEC Version V'}${VERSION}</span><span>${es?'Fecha de emisión: ':'Issued: '}${MANUAL_DATE}</span></div>
+    </article>
+  </div>`;
+  const pb=$('#btnPrintManual');if(pb)pb.onclick=()=>window.print();
+}
+function setGenView(v){$('#genBoard').hidden=!!v;$('#genView').hidden=!v;$('#genPoView').hidden=v!=='po';$('#genDocsView').hidden=v!=='docs';$('#genManualView').hidden=v!=='manual';$('#gTitle').textContent=v==='po'?'PO Format':v==='docs'?'PEC Documentation':v==='manual'?'Manual':'General Settings';if(v==='po')drawPOView();if(v==='manual')renderManual()}
 function showGen(on){$('#mainArea').hidden=on;$('#gen').hidden=!on;if(on){setGenView('');if(window.pecCheckUpdates)window.pecCheckUpdates(false)}}
 $('#genBoard').onclick=e=>{const t=e.target.closest('[data-gview]');if(t)setGenView(t.dataset.gview)};
+$('#genDocsView').onclick=e=>{const t=e.target.closest('[data-gview]');if(t)setGenView(t.dataset.gview)};
 $('#bGen').onclick=async()=>{if(!(await leaveSet()))return;showGen(true)};
-$('#gBack').onclick=async()=>{if(!$('#genView').hidden){setGenView('');return}showGen(false);if(pendingFirst){pendingFirst=false;await newSheet('My First Project')}};
+$('#gBack').onclick=async()=>{if(!$('#genView').hidden){if(!$('#genManualView').hidden){setGenView('docs');return}setGenView('');return}showGen(false);if(pendingFirst){pendingFirst=false;await newSheet('My First Project')}};
 $('#lgEn').onclick=()=>setLang('en');$('#lgEs').onclick=()=>setLang('es');
 $('#gBack').innerHTML=ico('currentColor','<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>')+' Back';
 $('#lgEn').innerHTML=FLAG_US+' English';$('#lgEs').innerHTML=FLAG_MX+' Español';
@@ -393,7 +573,7 @@ function setLang(l){
   if(l){lang=l;try{localStorage.setItem('pecLang',l)}catch(e){}}
   document.documentElement.lang=lang;
   $('#lgEn').classList&&$('#lgEn').classList.toggle('sel',lang==='en');$('#lgEs').classList&&$('#lgEs').classList.toggle('sel',lang==='es');
-  if(l){setTheme();if(root&&cur){render();drawLines();drawTrash();drawDocs()}}
+  if(l){setTheme();if(root&&cur){render();drawLines();drawTrash();drawDocs()}if($('#genManualView')&&!$('#genManualView').hidden)renderManual()}
   if(window.pecRenderUpd)window.pecRenderUpd();
   applyLang()}
 
@@ -1273,6 +1453,7 @@ setLang();
       await writeToDir(picked,b,runInfo.fileName);
     }catch(e){if(e&&e.name==='AbortError')return;if(umMsg){umMsg.style.color='var(--badt)';umMsg.textContent='Error: '+((e&&e.message)||e)}}};
   const CHANGELOG=[
+    {v:'0.34.0',d:'2026-12-31',en:['Added a modern, clean, printable PEC User Manual linked from General Settings → PEC Documentation → Manual (official logo top-left, bilingual EN/ES, version + issue date footer).','Established a mandatory rule to keep both manuals updated on every future PEC release.'],es:['Se agregó un Manual de uso moderno y limpio en Configuración general → Documentación de PEC → Manual (logo oficial arriba a la izquierda, bilingüe ES/EN, imprimir/PDF y pie de página con versión y fecha de emisión).','Se estableció la regla obligatoria de actualizar ambos manuales en cada nueva versión de PEC.']},
     {v:'0.33.3',d:'2026-12-31',en:['Added a Copy button next to every field (WBS, CTN, Cost Center / Internal Order) inside the Line/Station popover in the Expenses table, matching Dashboard.'],es:['Se agregó el botón Copiar junto a cada campo (WBS, CTN, Centro de Costos / Orden Interna) en el pop-up de Línea/Estación de la tabla de Gastos, igual que en Tablero.']},
     {v:'0.33.2',d:'2026-12-31',en:['Updates now show the exact running folder and verify that the connected folder matches the open PEC copy (even when two folders share the name "PEC").','If they do not match, PEC stops before overwriting and lets you select the exact running folder directly.'],es:['Ahora Actualizaciones muestra la ruta exacta abierta y verifica que la carpeta conectada coincida con esa copia (incluso si ambas carpetas se llaman "PEC").','Si no coinciden, se detiene antes de sobrescribir y te permite elegir directamente la carpeta correcta.']},
     {v:'0.33.1',d:'2026-12-31',en:['Fixed "Could not download update." error caused by the embedded HD favicon pushing "PEC" past the first 1 KB during validation.','Added <!-- PEC --> marker in <head> so older installed copies can update smoothly, and avoided stale GitHub cache.'],es:['Se corrigió el error "Could not download update." causado porque el icono HD desplazaba la palabra "PEC" fuera del primer KB al validar.','Se agregó la marca <!-- PEC --> en el encabezado para que versiones anteriores también puedan actualizarse, evitando caché antiguo de GitHub.']},

@@ -134,6 +134,7 @@ const ES_DICT: Record<string, string> = {
   'Click for details': 'Clic para ver detalles',
   'No details saved for this line': 'Sin datos guardados para esta línea',
   'Cost Center / Internal Order': 'Centro de Costos / Orden Interna',
+  'Complete guide to using PEC': 'Guía completa de uso de PEC',
   'Add New Assy Line': 'Agregar nueva línea',
   'No expenses match your filter.': 'Ningún gasto coincide con el filtro.',
   'Clear filters': 'Limpiar filtros',

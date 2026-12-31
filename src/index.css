@@ -170,3 +170,43 @@
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 }
+
+@media print {
+  @page {
+    size: letter;
+    margin: 14mm 14mm 18mm 14mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #141a24 !important;
+  }
+
+  header:not(.pec-manual-doc header),
+  footer:not(.pec-manual-footer),
+  .pec-no-print {
+    display: none !important;
+  }
+
+  .pec-manual-doc {
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+  }
+
+  .pec-manual-section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .pec-manual-footer {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #ffffff !important;
+    padding-top: 6px !important;
+    border-top: 1px solid #d9dde5 !important;
+  }
+}

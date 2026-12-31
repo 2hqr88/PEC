@@ -8,6 +8,20 @@ export interface ChangelogEntry {
 
 export const PEC_CHANGELOG: ChangelogEntry[] = [
   {
+    version: '0.34.0',
+    date: '2026-12-31',
+    changes: {
+      en: [
+        'Added a modern, clean, printable PEC User Manual linked from General Settings → PEC Documentation → Manual (official logo top-left, bilingual EN/ES, version + issue date footer).',
+        'Established a mandatory rule to keep both manuals updated on every future PEC release.',
+      ],
+      es: [
+        'Se agregó un Manual de uso moderno y limpio en Configuración general → Documentación de PEC → Manual (logo oficial arriba a la izquierda, bilingüe ES/EN, imprimir/PDF y pie de página con versión y fecha de emisión).',
+        'Se estableció la regla obligatoria de actualizar ambos manuales en cada nueva versión de PEC.',
+      ],
+    },
+  },
+  {
     version: '0.33.3',
     date: '2026-12-31',
     changes: {

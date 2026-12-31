@@ -31,6 +31,7 @@ import { writeBinaryFile } from '../lib/fs';
 import { readZip } from '../lib/zip';
 import type { LangMode, PoFormatRules, ThemeMode } from '../types/pec';
 import { PEC_VERSION } from '../types/pec';
+import { ManualView } from './ManualView';
 
 interface GeneralSettingsViewProps {
   lang: LangMode;
@@ -81,7 +82,7 @@ export function GeneralSettingsView({
   const [availableVersion, setAvailableVersion] = useState<string | null>(null);
   const [errorDetail, setErrorDetail] = useState<string | null>(null);
   const [showHistory, setShowHistory] = useState(false);
-  const [subView, setSubView] = useState<'main' | 'docs'>('main');
+  const [subView, setSubView] = useState<'main' | 'docs' | 'manual'>('main');
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const runCheck = useCallback(async () => {
@@ -211,6 +212,10 @@ export function GeneralSettingsView({
     { id: 'aero', label: t('Frutiger Aero'), icon: <Sparkles className="h-4 w-4" /> },
   ];
 
+  if (subView === 'manual') {
+    return <ManualView lang={lang} onBack={() => setSubView('docs')} />;
+  }
+
   if (subView === 'docs') {
     return (
       <div className="mx-auto max-w-5xl space-y-5">
@@ -227,11 +232,10 @@ export function GeneralSettingsView({
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {/* Submenu: Manual (unlinked placeholder for future user manual) */}
           <button
             type="button"
-            aria-disabled="true"
-            className="pec-surface flex flex-col items-center justify-center gap-3 rounded-xl border p-6 text-center opacity-85 transition-colors cursor-default"
+            onClick={() => setSubView('manual')}
+            className="pec-surface flex flex-col items-center justify-center gap-3 rounded-xl border p-6 text-center transition-all hover:border-[var(--pec-accent)] hover:shadow-sm cursor-pointer"
           >
             <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[var(--pec-border)] bg-[var(--pec-subtle)]">
               <FileText className="h-8 w-8" style={{ color: 'var(--pec-accent)' }} />
@@ -239,7 +243,7 @@ export function GeneralSettingsView({
             <div className="space-y-1">
               <div className="text-base font-bold">{t('Manual')}</div>
               <div className="text-xs text-[var(--pec-muted)]">
-                {t('User guide — coming soon')}
+                {t('Complete guide to using PEC')}
               </div>
             </div>
           </button>

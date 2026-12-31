@@ -7,7 +7,17 @@ Este repositorio está preparado para **actualizaciones rápidas en GitHub** y g
 - **`PEC_Instalador.zip`**: paquete completo con `PEC.html` (versión offline con PDF.js integrado), `PEC.ico` (icono HD multi-resolución 16–256 px), `Instalar_PEC.bat`, `Abrir_PEC.bat`, `Actualizar_PEC.bat`, `CHANGELOG.md`, `LEEME.txt` y `Guia_Power_Automate_PEC.txt`.
 - **`Actualizar_PEC.bat`**: actualiza únicamente `PEC.html` en tu carpeta OneDrive **sin tocar `_Data/`, `Projects/` ni `_Inbox/`** (crea respaldo en `PEC.html.bak` y abre la app).
 - **`PEC_Web_Dist.zip`**: compilación web lista para desplegar en GitHub Pages, Netlify o servidor propio.
-- **`CHANGELOG.md`**: historial de versiones y cambios de cada entrega (actualmente **V0.33.3**).
+- **`CHANGELOG.md`**: historial de versiones y cambios de cada entrega (actualmente **V0.34.0**).
+
+## Regla obligatoria: actualización de manuales
+
+Cada vez que se actualice **PEC** (nueva función, ajuste de interfaz, cambio en flujos o incremento de versión):
+
+1. Actualizar **ambos manuales** con los cambios correspondientes:
+   - App web: `src/components/ManualView.tsx`
+   - Versión offline: `#genManualView` dentro de `public/assets/aistudio/PEC_3c6f3fd7.html`
+2. Sincronizar la **versión** (`PEC_VERSION` / `VERSION`) y la **fecha de emisión** (`PEC_MANUAL_DATE` / `MANUAL_DATE`) mostradas en el pie de página del manual.
+3. Registrar el cambio en `CHANGELOG.md`, `src/lib/changelog.ts`, `package.json` y el `CHANGELOG` interno de `PEC.html`.
 
 ## Desarrollo local
 

@@ -3,6 +3,11 @@
 Todos los cambios importantes de **PEC** se registran en este archivo.
 El formato sigue [Semantic Versioning](https://semver.org/lang/es/).
 
+## [0.34.0] - 2026-12-31
+### Agregado
+- **Manual de uso de PEC**: nuevo manual moderno y limpio integrado directamente en **Configuración general → Documentación de PEC → Manual** (tanto en la app web como en `PEC.html`). Incluye el logo oficial de PEC en la parte superior izquierda, índice interactivo, 9 secciones bilingües (ES/EN), botón **Imprimir / Guardar como PDF**, y pie de página fijo con la **versión de PEC** a la izquierda y la **fecha de emisión** a la derecha.
+- **Regla obligatoria de mantenimiento**: documentada en `README.md`, `src/types/pec.ts`, `ManualView.tsx` y `PEC.html` para actualizar ambos manuales y su fecha de emisión cada vez que se actualice PEC.
+
 ## [0.33.3] - 2026-12-31
 ### Agregado
 - **Botón de copiar en el pop-up de Línea/Estación**: al abrir una estación o línea en la tabla de **Gastos**, cada campo guardado (**WBS**, **CTN** y **Cost Center / Internal Order**) ahora muestra un botón de copiar igual al del **Tablero** (tanto en `PEC.html` como en la app web).
