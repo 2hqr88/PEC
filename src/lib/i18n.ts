@@ -33,6 +33,7 @@ const ES_DICT: Record<string, string> = {
   'No PEC.html found inside the ZIP file.': 'No se encontró PEC.html dentro del archivo ZIP.',
   'Invalid PEC.html file': 'El archivo PEC.html no es válido',
   'Updated successfully': 'Actualizado correctamente',
+  'Saved in folder': 'Guardado en la carpeta',
   'Connect your PEC folder first to save the update.': 'Primero conecta tu carpeta PEC para guardar la actualización.',
   'General Settings': 'Configuración general',
   'Expenses': 'Gastos',

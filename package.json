@@ -1,7 +1,7 @@
 {
   "name": "pec-project-expense-control",
   "private": true,
-  "version": "0.33.1",
+  "version": "0.33.2",
   "type": "module",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",

@@ -3,6 +3,11 @@
 Todos los cambios importantes de **PEC** se registran en este archivo.
 El formato sigue [Semantic Versioning](https://semver.org/lang/es/).
 
+## [0.33.2] - 2026-12-31
+### Agregado
+- **Protección de ubicación al actualizar (`PEC.html`)**: antes de sobrescribir, PEC muestra la ruta exacta desde donde se está ejecutando y verifica que la carpeta conectada corresponda realmente a esa misma copia (incluso si existen dos carpetas distintas llamadas `PEC`). Si no coinciden, detiene la actualización y te permite elegir la carpeta correcta para actualizar exactamente la copia abierta y guardarla como carpeta conectada.
+- **Actualización del nombre de archivo real**: si ejecutaste el archivo con otro nombre (por ejemplo `PEC_3c6f3fd7.html`), actualiza ese mismo archivo para que **Reiniciar PEC** cargue la nueva versión al instante.
+
 ## [0.33.1] - 2026-12-31
 ### Corregido
 - **Descarga de actualizaciones desde GitHub (`Could not download update`)**: se corrigió la validación del archivo `PEC.html` descargado (el icono HD incrustado en el encabezado desplazaba la palabra `PEC` fuera del primer KB) y se añadió la etiqueta `<!-- PEC -->` al inicio del archivo para que incluso versiones anteriores instaladas puedan actualizarse sin errores.

@@ -8,6 +8,20 @@ export interface ChangelogEntry {
 
 export const PEC_CHANGELOG: ChangelogEntry[] = [
   {
+    version: '0.33.2',
+    date: '2026-12-31',
+    changes: {
+      en: [
+        'Updates now show the exact running folder and verify that the connected folder matches the open PEC copy (even when two folders are both named "PEC").',
+        'If they do not match, PEC stops before overwriting and lets you select the exact running folder directly.',
+      ],
+      es: [
+        'Ahora el actualizador muestra la ruta exacta desde donde abriste PEC y verifica que la carpeta conectada corresponda a esa misma copia (incluso si ambas carpetas se llaman "PEC").',
+        'Si no coinciden, se detiene antes de sobrescribir y te permite elegir directamente la carpeta correcta.',
+      ],
+    },
+  },
+  {
     version: '0.33.1',
     date: '2026-12-31',
     changes: {

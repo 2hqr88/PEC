@@ -185,7 +185,7 @@ dialog{border:1px solid var(--bd);border-radius:10px;background:var(--card);colo
 <button type="button" class="tile" data-gview="docs"><span class="tic" data-i="gdocs"></span><b>PEC Documentation</b><span class="ts">Guides and user manual for PEC</span></button>
 <div class="tile static"><span class="tic" data-i="lang"></span><b>Language</b><div class="opts"><button type="button" class="lopt" id="lgEn"></button><button type="button" class="lopt" id="lgEs"></button></div></div>
 <div class="tile static"><span class="tic" data-i="theme"></span><b>Theme</b><div class="opts g2"><button type="button" class="lopt" id="thA"></button><button type="button" class="lopt" id="thC"></button><button type="button" class="lopt" id="thD"></button><button type="button" class="lopt" id="thL"></button><button type="button" class="lopt" id="thF" style="grid-column:1/-1"></button></div></div>
-<div class="tile static" id="updTile"><span class="bdg" id="updBdg" hidden>!</span><span class="tic" data-i="upd"></span><b>Updates</b><div class="ts" id="updCur">Installed version: V0.33.1</div><div class="ts" id="updAvail" style="font-weight:600">Checking for updates…</div><div class="opts" style="width:100%;max-width:260px"><button type="button" class="lopt p" id="updGo" disabled style="flex:1;justify-content:center">Update</button><button type="button" class="lopt p" id="updRestart" hidden style="flex:1;justify-content:center;background:#2e7d32;border-color:#2e7d32;color:#fff">Restart PEC</button></div><div class="opts" style="width:100%;flex-wrap:wrap;justify-content:center"><button type="button" class="s" id="updChk">Check now</button><button type="button" class="s" id="updFromFile">From file</button><button type="button" class="s" id="updHist">Version history</button></div></div>
+<div class="tile static" id="updTile"><span class="bdg" id="updBdg" hidden>!</span><span class="tic" data-i="upd"></span><b>Updates</b><div class="ts" id="updCur">Installed version: V0.33.2</div><div class="ts" id="updLoc" hidden style="font-size:11px;opacity:.78;word-break:break-all;max-width:260px"></div><div class="ts" id="updAvail" style="font-weight:600">Checking for updates…</div><div class="opts" style="width:100%;max-width:260px"><button type="button" class="lopt p" id="updGo" disabled style="flex:1;justify-content:center">Update</button><button type="button" class="lopt p" id="updRestart" hidden style="flex:1;justify-content:center;background:#2e7d32;border-color:#2e7d32;color:#fff">Restart PEC</button></div><div class="opts" style="width:100%;flex-wrap:wrap;justify-content:center"><button type="button" class="s" id="updChk">Check now</button><button type="button" class="s" id="updFromFile">From file</button><button type="button" class="s" id="updHist">Version history</button></div></div>
 </div></div>
 <div id="genView" hidden><div id="genPoView" class="vp"><div class="pogrid">
 <div>
@@ -215,6 +215,7 @@ dialog{border:1px solid var(--bd);border-radius:10px;background:var(--card);colo
 <dialog id="ug" style="width:min(440px,92vw)"><h3 style="margin-top:0">Unsaved changes</h3><p>You have changes that are not saved. If you leave now they will be lost.</p><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" id="ugD" class="rm">Discard changes</button><button type="button" id="ugK" class="p" autofocus>Go back</button></div></dialog>
 <dialog id="ib" style="width:min(680px,94vw)"><h3 style="margin-top:0">POs from email</h3><div id="ibB" style="max-height:62vh;overflow:auto;font-size:13px"></div><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button type="button" id="ibC" class="p">Close</button></div></dialog>
 <dialog id="upDlg" style="width:min(460px,92vw)"><h3 style="margin-top:0">Update PEC</h3><p class="mu" style="font-size:13px;margin-top:0">Updates only PEC.html (creates PEC.html.bak). Your _Data, Projects and _Inbox folders are never modified.</p><div id="upVerInfo" style="font-size:13px;font-weight:600;margin-bottom:6px"></div><div id="upMsg" class="mu" style="font-size:12px;margin:4px 0 12px"></div><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end"><button type="button" id="upFile">From file</button><button type="button" id="upGh" class="p" disabled>Update</button><button type="button" id="upRestartDlg" class="p" hidden style="background:#2e7d32;border-color:#2e7d32;color:#fff">Restart PEC</button><button type="button" id="upClose">Close</button></div></dialog>
+<dialog id="upMismatchDlg" style="width:min(500px,94vw)"><h3 id="umTitle" style="margin-top:0">Different PEC folder</h3><p id="umDesc" class="mu" style="font-size:13px;margin-top:0"></p><div style="padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg2,var(--bg));font-size:12px;margin-bottom:10px;word-break:break-all"><div id="umRunLbl" class="mu" style="font-size:11px;margin-bottom:2px"></div><b id="umRunPath"></b></div><div id="umMsg" style="font-size:12px;margin-bottom:12px;color:var(--wat)"></div><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end"><button type="button" id="umCancel">Cancel</button><button type="button" id="umForce">Update connected folder anyway</button><button type="button" id="umPick" class="p">Select this folder</button></div></dialog>
 <dialog id="verDlg" style="width:min(520px,92vw)"><h3 style="margin-top:0">Release notes</h3><div id="verBody" style="max-height:58vh;overflow:auto;font-size:13px;line-height:1.45"></div><div style="display:flex;justify-content:flex-end;margin-top:12px"><button type="button" id="verClose" class="p">Close</button></div></dialog>
 <dialog id="dd" style="width:min(460px,92vw)"><h3 style="margin-top:0">Upload document</h3><div id="ddF" class="mu" style="font-size:12px;margin-bottom:10px;overflow-wrap:anywhere"></div><label>Document name<input id="ddN" list="ddL" maxlength="60" placeholder="e.g. CapEx, OpEx, Customer PO, CForm, WI"></label><datalist id="ddL"><option>CapEx</option><option>OpEx</option><option>Customer PO</option><option>CForm</option><option>WI</option></datalist><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" id="ddC">Cancel</button><button type="button" id="ddS" class="p">Upload</button></div></dialog>
 <div id="pop" hidden></div>
@@ -233,7 +234,7 @@ dialog{border:1px solid var(--bd);border-radius:10px;background:var(--card);colo
 <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" id="fCancel">Cancel</button><button class="p" id="fOk" value="ok">Save</button></div></form></dialog>
 
 <script>
-const VERSION='0.33.1',RELEASE='20261231',DEVELOPER='2HQR88';
+const VERSION='0.33.2',RELEASE='20261231',DEVELOPER='2HQR88';
 const SV='<svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">';
 const EYE=SV+'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
 const EYEOFF=SV+'<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
@@ -1081,8 +1082,46 @@ setLang();
 (()=>{
   const DEFAULT_REPO='2hqr88/PEC';
   const dl=$('#upDlg'),ms=$('#upMsg'),vi=$('#upVerInfo'),dlgGh=$('#upGh');
-  const curEl=$('#updCur'),avEl=$('#updAvail'),goBtn=$('#updGo'),rsBtn=$('#updRestart'),rsDlg=$('#upRestartDlg'),bdg=$('#updBdg'),chkBtn=$('#updChk'),ffBtn=$('#updFromFile');
-  let uState='idle',uVer=null,resolvedRepo='',resolvedBranch='main';
+  const curEl=$('#updCur'),locEl=$('#updLoc'),avEl=$('#updAvail'),goBtn=$('#updGo'),rsBtn=$('#updRestart'),rsDlg=$('#upRestartDlg'),bdg=$('#updBdg'),chkBtn=$('#updChk'),ffBtn=$('#updFromFile');
+  const umDlg=$('#upMismatchDlg'),umTitle=$('#umTitle'),umDesc=$('#umDesc'),umRunLbl=$('#umRunLbl'),umRunPath=$('#umRunPath'),umMsg=$('#umMsg'),umPick=$('#umPick'),umForce=$('#umForce'),umCancel=$('#umCancel');
+  let uState='idle',uVer=null,resolvedRepo='',resolvedBranch='main',pendingBytes=null;
+  const getRunInfo=()=>{
+    if(location.protocol!=='file:')return{isFile:false,fullPath:'',dirPath:'',dirName:'',fileName:'PEC.html'};
+    let raw='';try{raw=decodeURIComponent(location.pathname||'')}catch(e){raw=location.pathname||''}
+    const isWin=/^\/[A-Za-z]:\//.test(raw);
+    if(isWin)raw=raw.slice(1);
+    const parts=raw.split('/').filter(Boolean);
+    const fileName=parts.length?parts[parts.length-1]:'PEC.html';
+    const dirParts=parts.slice(0,-1);
+    const dirName=dirParts.length?dirParts[dirParts.length-1]:'';
+    const sep=isWin?'\\':'/';
+    const dirPath=(isWin?'':'/')+dirParts.join(sep);
+    const fullPath=(isWin?'':'/')+parts.join(sep);
+    return{isFile:true,fullPath,dirPath,dirName,fileName};
+  };
+  const runInfo=getRunInfo();
+  if(locEl&&runInfo.isFile){locEl.hidden=false;locEl.textContent=runInfo.dirPath;locEl.title=runInfo.fullPath}
+  const verifyTargetDir=async dir=>{
+    if(!dir)return{match:false,reason:'noconn',foundVer:null};
+    if(!runInfo.isFile)return{match:true,reason:'web',foundVer:null};
+    if(runInfo.dirName&&String(dir.name||'').toLowerCase()!==runInfo.dirName.toLowerCase())return{match:false,reason:'dirname',foundVer:null};
+    let fh,f;
+    try{fh=await dir.getFileHandle(runInfo.fileName);f=await fh.getFile()}catch(e){return{match:false,reason:'missing',foundVer:null}}
+    let foundVer=null;
+    try{const tx=await f.text(),m=tx.match(/const\s+VERSION\s*=\s*['"]([^'"]+)['"]/);foundVer=m?m[1]:null}catch(e){}
+    if(foundVer&&foundVer!==VERSION)return{match:false,reason:'version',foundVer};
+    const docMs=Date.parse(document.lastModified||'');
+    if(!isNaN(docMs)&&docMs>0&&f.lastModified>0&&Math.abs(docMs-f.lastModified)>2000)return{match:false,reason:'mtime',foundVer};
+    return{match:true,reason:'ok',foundVer:foundVer||VERSION};
+  };
+  const mismatchText=chk=>{
+    const es=lang==='es';
+    if(chk.reason==='noconn')return es?'Aún no hay carpeta conectada. Elige la carpeta exacta que se muestra arriba para actualizar esta copia.':'No folder is connected yet. Choose the exact folder shown above to update this copy.';
+    if(chk.reason==='version')return es?('La carpeta conectada tiene PEC V'+chk.foundVer+', pero esta copia abierta es V'+VERSION+'. Para no actualizar otra carpeta, elige la carpeta donde abriste PEC.'):('The connected folder has PEC V'+chk.foundVer+', but this open copy is V'+VERSION+'. Select the folder where you opened PEC.');
+    if(chk.reason==='missing')return es?('No se encontró "'+runInfo.fileName+'" en la carpeta conectada. Elige la carpeta exacta donde abriste PEC.'):('Could not find "'+runInfo.fileName+'" in the connected folder. Select the exact folder where you opened PEC.');
+    if(chk.reason==='mtime')return es?'El archivo de la carpeta conectada no coincide con la copia que tienes abierta (fecha de modificación distinta). Elige la carpeta exacta donde abriste PEC.':'The file in the connected folder does not match this open copy (different modified time). Select the exact folder where you opened PEC.';
+    return es?('La carpeta conectada no coincide con "'+runInfo.dirName+'". Elige la carpeta exacta donde abriste PEC.'):('The connected folder does not match "'+runInfo.dirName+'". Select the exact folder where you opened PEC.');
+  };
   const normRepo=r=>String(r||'').trim().replace(/^https?:\/\/github\.com\//i,'').replace(/\.git$/i,'').replace(/\/+$/,'');
   const isValidRepo=r=>{const c=normRepo(r);return Boolean(c&&c.toUpperCase()!=='TU-USUARIO/TU-REPO'&&/^[^/\s]+\/[^/\s]+$/.test(c))};
   const resolveRepo=async()=>{
@@ -1131,15 +1170,38 @@ setLang();
   window.pecRenderUpd=renderUpd;
   const setMsg=(t,err)=>{if(ms){ms.textContent=trMsg(t);ms.style.color=err?'var(--badt)':'var(--mut)'}};
   const validHtml=bytes=>{try{if(!bytes||bytes.byteLength<100)return false;const d=new TextDecoder(),h=d.decode(bytes.slice(0,2048));if(!/<!doctype html/i.test(h))return false;if(/Project Expense Control|PEC/i.test(h))return true;const s=d.decode(bytes.slice(0,Math.min(bytes.byteLength,200000)));return/Project Expense Control|\bPEC\b/i.test(s)}catch(e){return false}};
-  const writeUpdate=async bytes=>{
-    if(!root){setMsg('Connect your PEC folder first to save the update.',true);toast('Connect your PEC folder first to save the update.');return false}
+  const writeToDir=async(targetDir,bytes,targetName)=>{
+    if(!targetDir){setMsg('Connect your PEC folder first to save the update.',true);toast('Connect your PEC folder first to save the update.');return false}
     if(!validHtml(bytes)){setMsg('Invalid PEC.html downloaded.',true);toast('Invalid PEC.html downloaded.');return false}
-    try{const of=await root.getFileHandle('PEC.html'),old=await of.getFile(),bk=await root.getFileHandle('PEC.html.bak',{create:true}),bw=await bk.createWritable();await bw.write(old);await bw.close()}catch(e){}
-    const fh=await root.getFileHandle('PEC.html',{create:true}),w=await fh.createWritable();await w.write(bytes);await w.close();
+    const name=targetName||'PEC.html';
+    try{const of=await targetDir.getFileHandle(name),old=await of.getFile(),bk=await targetDir.getFileHandle(name+'.bak',{create:true}),bw=await bk.createWritable();await bw.write(old);await bw.close()}catch(e){}
+    const fh=await targetDir.getFileHandle(name,{create:true}),w=await fh.createWritable();await w.write(bytes);await w.close();
     uState='updated';renderUpd();
-    setMsg('PEC.html updated. Click Restart PEC.',false);
-    toast('Updated successfully. Click Restart PEC.');
+    const msgOk=lang==='es'?(name+' actualizado en '+(runInfo.isFile&&targetDir===root?runInfo.dirPath:targetDir.name)+'. Pulsa Reiniciar PEC.'):(name+' updated in '+(runInfo.isFile&&targetDir===root?runInfo.dirPath:targetDir.name)+'. Click Restart PEC.');
+    if(ms){ms.textContent=msgOk;ms.style.color='var(--okt)'}
+    toast(msgOk);
     return true};
+  const openMismatchDialog=(bytes,chk)=>{
+    pendingBytes=bytes;
+    const es=lang==='es';
+    if(umTitle)umTitle.textContent=es?'Carpeta de PEC distinta':'Different PEC folder';
+    if(umDesc)umDesc.textContent=es?'Para evitar actualizar otra copia, el navegador necesita que confirmes la carpeta exacta desde donde abriste PEC.':'To avoid updating another copy, confirm the exact folder where you opened PEC.';
+    if(umRunLbl)umRunLbl.textContent=es?'Ubicación abierta actualmente:':'Currently running from:';
+    if(umRunPath)umRunPath.textContent=runInfo.fullPath||runInfo.dirPath;
+    if(umMsg){umMsg.style.color='var(--wat)';umMsg.textContent=mismatchText(chk)}
+    if(umCancel)umCancel.textContent=es?'Cancelar':'Cancel';
+    if(umForce){umForce.hidden=!root;umForce.textContent=es?'Actualizar la conectada igual':'Update connected folder anyway'}
+    if(umPick)umPick.textContent=es?'Elegir esta carpeta':'Select this folder';
+    if(umDlg&&!umDlg.open)umDlg.showModal()};
+  const writeUpdate=async bytes=>{
+    if(!validHtml(bytes)){setMsg('Invalid PEC.html downloaded.',true);toast('Invalid PEC.html downloaded.');return false}
+    if(runInfo.isFile){
+      const chk=await verifyTargetDir(root);
+      if(!chk.match){openMismatchDialog(bytes,chk);return false}
+      return writeToDir(root,bytes,runInfo.fileName);
+    }
+    if(!root){setMsg('Connect your PEC folder first to save the update.',true);toast('Connect your PEC folder first to save the update.');return false}
+    return writeToDir(root,bytes,'PEC.html')};
   const checkUpdates=async(notify)=>{
     uState='checking';renderUpd();
     const clean=await resolveRepo();
@@ -1176,13 +1238,13 @@ setLang();
   const doGithubUpdate=async()=>{
     const clean=resolvedRepo||(await resolveRepo());
     if(!clean){uState='none';renderUpd();setMsg('No updates published yet',false);return}
-    if(!root){setMsg('Connect your PEC folder first to save the update.',true);toast('Connect your PEC folder first to save the update.');if(!dl.open)dl.showModal();return}
+    if(!root&&!runInfo.isFile){setMsg('Connect your PEC folder first to save the update.',true);toast('Connect your PEC folder first to save the update.');if(!dl.open)dl.showModal();return}
     uState='updating';renderUpd();
     setMsg('Downloading latest PEC.html…',false);
     const bust='?t='+Date.now(),urls=[...[...new Set([resolvedBranch,'main','master'])].map(br=>`https://raw.githubusercontent.com/${clean}/${br}/public/assets/aistudio/PEC_3c6f3fd7.html${bust}`),`https://github.com/${clean}/releases/latest/download/PEC.html`];
     let dl=null,sawInvalid=false;
     for(const u of urls){try{const r=await fetch(u,{cache:'no-store'});if(!r.ok)continue;const bytes=new Uint8Array(await r.arrayBuffer());if(validHtml(bytes)){dl=bytes;break}sawInvalid=true}catch(e){}}
-    if(dl){try{if(await writeUpdate(dl))return}catch(e){uState=uVer&&cmpVer(uVer,VERSION)>0?'available':'error';renderUpd();setMsg('Error: '+((e&&e.message)||e),true);toast('Error: '+((e&&e.message)||e));return}}
+    if(dl){try{if(await writeUpdate(dl))return;if(umDlg&&umDlg.open){uState=uVer&&cmpVer(uVer,VERSION)>0?'available':'idle';renderUpd();return}}catch(e){uState=uVer&&cmpVer(uVer,VERSION)>0?'available':'error';renderUpd();setMsg('Error: '+((e&&e.message)||e),true);toast('Error: '+((e&&e.message)||e));return}}
     uState=uVer&&cmpVer(uVer,VERSION)>0?'available':'error';renderUpd();
     const em=sawInvalid?'Invalid PEC.html downloaded.':'Could not download update.';
     setMsg(em,true);toast(em)};
@@ -1197,7 +1259,21 @@ setLang();
   if(rsDlg)rsDlg.onclick=()=>location.reload();
   if(chkBtn)chkBtn.onclick=()=>checkUpdates(true);
   if(ffBtn)ffBtn.onclick=pickLocalFile;
+  if(umCancel)umCancel.onclick=()=>{pendingBytes=null;if(umDlg.open)umDlg.close()};
+  if(umForce)umForce.onclick=async()=>{const b=pendingBytes;if(!b||!root)return;pendingBytes=null;if(umDlg.open)umDlg.close();await writeToDir(root,b,'PEC.html')};
+  if(umPick)umPick.onclick=async()=>{
+    const b=pendingBytes;if(!b)return;
+    try{
+      const picked=await showDirectoryPicker({mode:'readwrite'});
+      const chk=await verifyTargetDir(picked);
+      if(!chk.match){if(umMsg){umMsg.style.color='var(--badt)';umMsg.textContent=mismatchText(chk)}return}
+      root=picked;try{await kv('set','dir',picked)}catch(e){}
+      if($('#bCon')){$('#bCon').textContent='📁 '+picked.name;$('#bCon').title='Connected OneDrive folder: '+picked.name+'. Click to choose a different folder.'}
+      pendingBytes=null;if(umDlg.open)umDlg.close();
+      await writeToDir(picked,b,runInfo.fileName);
+    }catch(e){if(e&&e.name==='AbortError')return;if(umMsg){umMsg.style.color='var(--badt)';umMsg.textContent='Error: '+((e&&e.message)||e)}}};
   const CHANGELOG=[
+    {v:'0.33.2',d:'2026-12-31',en:['Updates now show the exact running folder and verify that the connected folder matches the open PEC copy (even when two folders share the name "PEC").','If they do not match, PEC stops before overwriting and lets you select the exact running folder directly.'],es:['Ahora Actualizaciones muestra la ruta exacta abierta y verifica que la carpeta conectada coincida con esa copia (incluso si ambas carpetas se llaman "PEC").','Si no coinciden, se detiene antes de sobrescribir y te permite elegir directamente la carpeta correcta.']},
     {v:'0.33.1',d:'2026-12-31',en:['Fixed "Could not download update." error caused by the embedded HD favicon pushing "PEC" past the first 1 KB during validation.','Added <!-- PEC --> marker in <head> so older installed copies can update smoothly, and avoided stale GitHub cache.'],es:['Se corrigió el error "Could not download update." causado porque el icono HD desplazaba la palabra "PEC" fuera del primer KB al validar.','Se agregó la marca <!-- PEC --> en el encabezado para que versiones anteriores también puedan actualizarse, evitando caché antiguo de GitHub.']},
     {v:'0.33.0',d:'2026-12-31',en:['Added PEC Documentation button in General Settings with a submenu containing the Manual placeholder.'],es:['Se agregó el botón Documentación de PEC en Configuración general con un submenú que incluye el espacio reservado para el Manual.']},
     {v:'0.32.0',d:'2026-12-31',en:['Redesigned Expenses, Dashboard, and Settings tabs into a prominent bordered button menu bar with icons and bold active styling.'],es:['Las pestañas Gastos, Tablero y Configuración ahora son un menú claro de botones con borde, iconos, texto más grande en negrita y resaltado en la pestaña activa.']},

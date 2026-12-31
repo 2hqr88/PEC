@@ -140,7 +140,7 @@ export function GeneralSettingsView({
     await writeBinaryFile(dirHandle, 'PEC.html', htmlBlob);
     setStatus('updated');
     setErrorDetail(null);
-    onToast(`${t('Updated successfully')} (PEC.html.bak)`);
+    onToast(`${t('Updated successfully')} — ${t('Saved in folder')}: ${dirHandle.name} (PEC.html.bak)`);
     return true;
   };
 
