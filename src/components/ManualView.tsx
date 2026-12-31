@@ -41,12 +41,14 @@ const SECTIONS: ManualSection[] = [
         'PEC automatically creates and maintains three data folders: _Data (shared settings and PO format), Projects (one subfolder per expense sheet), and _Inbox (incoming PO PDFs from email).',
         'Never delete, rename, or manually move files inside _Data, Projects, or _Inbox — updates never touch those folders.',
         'On Windows, launch PEC from Abrir_PEC.bat or your Desktop shortcut (PEC.lnk) for a clean app window with the HD PEC icon.',
+        'To install from the ZIP package, unzip it to get PEC_V<version>/ with Instalar_PEC.bat at the root and all program files neatly inside Install/. Double-click Instalar_PEC.bat, choose your destination folder, and it creates the Desktop shortcut with the HD icon automatically.',
       ],
       es: [
         'Abre PEC en Microsoft Edge o Google Chrome y haz clic en "Conectar carpeta de OneDrive" para elegir tu carpeta PEC.',
         'PEC crea y administra automáticamente tres carpetas de datos: _Data (configuración compartida y formato de PO), Projects (una subcarpeta por hoja) e _Inbox (POs recibidas por correo).',
         'Nunca borres, renombres ni muevas archivos dentro de _Data, Projects o _Inbox; las actualizaciones jamás modifican esas carpetas.',
         'En Windows, abre PEC desde Abrir_PEC.bat o el acceso directo del escritorio (PEC.lnk) para usarlo en ventana dedicada con el icono HD.',
+        'Para instalar desde el ZIP, descomprímelo y verás la carpeta PEC_V<versión>/ con Instalar_PEC.bat afuera y todos los archivos del programa dentro de Install/. Haz doble clic en Instalar_PEC.bat, elige dónde alojar PEC y creará automáticamente el acceso directo con su icono HD.',
       ],
     },
     tip: {

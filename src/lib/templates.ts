@@ -1,3 +1,4 @@
+import { PEC_VERSION } from '../types/pec';
 import { buildZip, strToUtf8, triggerDownload } from './zip';
 
 const STANDALONE_PEC_URL = '/assets/aistudio/PEC_3c6f3fd7.html';
@@ -52,10 +53,15 @@ echo Este instalador copia o actualiza UNICAMENTE los archivos del programa.
 echo Tus carpetas _Data, Projects e _Inbox NUNCA se borran ni se modifican.
 echo.
 
-set "SRC=%~dp0"
+set "BASE=%~dp0"
+if exist "%BASE%Install\\PEC.html" (
+  set "SRC=%BASE%Install\\"
+) else (
+  set "SRC=%BASE%"
+)
 if not exist "%SRC%PEC.html" (
-  echo [ERROR] No se encontro PEC.html junto a este instalador.
-  echo Extrae todo el archivo PEC_Instalador.zip antes de ejecutar Instalar_PEC.bat.
+  echo [ERROR] No se encontro PEC.html dentro de la carpeta Install\\ ni junto a este instalador.
+  echo Extrae todo el archivo ZIP antes de ejecutar Instalar_PEC.bat.
   pause
   exit /b 1
 )
@@ -84,6 +90,7 @@ if /I not "%SRC%"=="%DEST%\\" (
   copy /Y "%SRC%PEC.html" "%DEST%\\PEC.html" >nul
   if exist "%SRC%Abrir_PEC.bat" copy /Y "%SRC%Abrir_PEC.bat" "%DEST%\\Abrir_PEC.bat" >nul
   if exist "%SRC%Actualizar_PEC.bat" copy /Y "%SRC%Actualizar_PEC.bat" "%DEST%\\Actualizar_PEC.bat" >nul
+  if exist "%SRC%CHANGELOG.md" copy /Y "%SRC%CHANGELOG.md" "%DEST%\\CHANGELOG.md" >nul
   if exist "%SRC%LEEME.txt" copy /Y "%SRC%LEEME.txt" "%DEST%\\LEEME.txt" >nul
   if exist "%SRC%Guia_Power_Automate_PEC.txt" copy /Y "%SRC%Guia_Power_Automate_PEC.txt" "%DEST%\\Guia_Power_Automate_PEC.txt" >nul
   if exist "%SRC%PEC.ico" copy /Y "%SRC%PEC.ico" "%DEST%\\PEC.ico" >nul
@@ -204,21 +211,23 @@ jobs:
       - name: Package PEC_Instalador.zip
         shell: bash
         run: |
-          mkdir -p release_pkg
-          cp public/assets/aistudio/PEC_3c6f3fd7.html release_pkg/PEC.html
-          cp public/PEC.ico release_pkg/PEC.ico
-          cp scripts/Instalar_PEC.bat release_pkg/Instalar_PEC.bat
-          cp scripts/Abrir_PEC.bat release_pkg/Abrir_PEC.bat
-          cp scripts/Actualizar_PEC.bat release_pkg/Actualizar_PEC.bat
-          sed -i "s|TU-USUARIO/TU-REPO|\${GITHUB_REPOSITORY}|g; s|2hqr88/PEC|\${GITHUB_REPOSITORY}|g" release_pkg/PEC.html
-          sed -i "s|TU-USUARIO/TU-REPO|\${GITHUB_REPOSITORY}|g; s|2hqr88/PEC|\${GITHUB_REPOSITORY}|g" release_pkg/Actualizar_PEC.bat
-          cp public/assets/aistudio/LEEME_b64139b6.txt release_pkg/LEEME.txt
-          cp public/assets/aistudio/Guia_Power_Automate_PEC_c3a39ca2.txt release_pkg/Guia_Power_Automate_PEC.txt
-          cp CHANGELOG.md release_pkg/CHANGELOG.md
-          cd release_pkg && zip -r ../PEC_Instalador.zip . && cd ..
-          cp release_pkg/PEC.html ./PEC.html
-          cp release_pkg/PEC.ico ./PEC.ico
-          cp release_pkg/Actualizar_PEC.bat ./Actualizar_PEC.bat
+          VER="$(node -p "require('./package.json').version")"
+          ROOT="PEC_V\${VER}"
+          rm -rf release_pkg && mkdir -p "release_pkg/\${ROOT}/Install"
+          cp scripts/Instalar_PEC.bat "release_pkg/\${ROOT}/Instalar_PEC.bat"
+          cp public/assets/aistudio/PEC_3c6f3fd7.html "release_pkg/\${ROOT}/Install/PEC.html"
+          cp public/PEC.ico "release_pkg/\${ROOT}/Install/PEC.ico"
+          cp scripts/Abrir_PEC.bat "release_pkg/\${ROOT}/Install/Abrir_PEC.bat"
+          cp scripts/Actualizar_PEC.bat "release_pkg/\${ROOT}/Install/Actualizar_PEC.bat"
+          sed -i "s|TU-USUARIO/TU-REPO|\${GITHUB_REPOSITORY}|g; s|2hqr88/PEC|\${GITHUB_REPOSITORY}|g" "release_pkg/\${ROOT}/Install/PEC.html"
+          sed -i "s|TU-USUARIO/TU-REPO|\${GITHUB_REPOSITORY}|g; s|2hqr88/PEC|\${GITHUB_REPOSITORY}|g" "release_pkg/\${ROOT}/Install/Actualizar_PEC.bat"
+          cp public/assets/aistudio/LEEME_b64139b6.txt "release_pkg/\${ROOT}/Install/LEEME.txt"
+          cp public/assets/aistudio/Guia_Power_Automate_PEC_c3a39ca2.txt "release_pkg/\${ROOT}/Install/Guia_Power_Automate_PEC.txt"
+          cp CHANGELOG.md "release_pkg/\${ROOT}/Install/CHANGELOG.md"
+          cd release_pkg && zip -r ../PEC_Instalador.zip "\${ROOT}" && cd ..
+          cp "release_pkg/\${ROOT}/Install/PEC.html" ./PEC.html
+          cp "release_pkg/\${ROOT}/Install/PEC.ico" ./PEC.ico
+          cp "release_pkg/\${ROOT}/Install/Actualizar_PEC.bat" ./Actualizar_PEC.bat
       - name: Publish Release
         if: github.event_name == 'push'
         uses: softprops/action-gh-release@v2
@@ -246,18 +255,19 @@ export async function downloadInstallerZip(repo: string, branch = 'main'): Promi
   const leemeBytes = leemeRes.ok ? new Uint8Array(await leemeRes.arrayBuffer()) : strToUtf8('PEC - Project Expense Control');
   const guiaBytes = guiaRes.ok ? new Uint8Array(await guiaRes.arrayBuffer()) : strToUtf8('Guia Power Automate');
 
+  const rootFolder = `PEC_V${PEC_VERSION}`;
   const files = [
-    { name: 'PEC.html', data: pecBytes },
-    ...(icoBytes ? [{ name: 'PEC.ico', data: icoBytes }] : []),
-    { name: 'Instalar_PEC.bat', data: strToUtf8(generateInstalarBat()) },
-    { name: 'Abrir_PEC.bat', data: strToUtf8(generateAbrirBat()) },
-    { name: 'Actualizar_PEC.bat', data: strToUtf8(generateActualizarBat(repo, branch)) },
-    { name: 'LEEME.txt', data: leemeBytes },
-    { name: 'Guia_Power_Automate_PEC.txt', data: guiaBytes },
+    { name: `${rootFolder}/Instalar_PEC.bat`, data: strToUtf8(generateInstalarBat()) },
+    { name: `${rootFolder}/Install/PEC.html`, data: pecBytes },
+    ...(icoBytes ? [{ name: `${rootFolder}/Install/PEC.ico`, data: icoBytes }] : []),
+    { name: `${rootFolder}/Install/Abrir_PEC.bat`, data: strToUtf8(generateAbrirBat()) },
+    { name: `${rootFolder}/Install/Actualizar_PEC.bat`, data: strToUtf8(generateActualizarBat(repo, branch)) },
+    { name: `${rootFolder}/Install/LEEME.txt`, data: leemeBytes },
+    { name: `${rootFolder}/Install/Guia_Power_Automate_PEC.txt`, data: guiaBytes },
   ];
 
   const zipBlob = buildZip(files);
-  triggerDownload(zipBlob, 'PEC_Instalador.zip');
+  triggerDownload(zipBlob, `${rootFolder}_Instalador.zip`);
 }
 
 export function downloadTextFile(content: string, filename: string, mime = 'text/plain;charset=utf-8'): void {

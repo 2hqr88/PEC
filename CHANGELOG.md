@@ -3,6 +3,11 @@
 Todos los cambios importantes de **PEC** se registran en este archivo.
 El formato sigue [Semantic Versioning](https://semver.org/lang/es/).
 
+## [0.35.0] - 2026-12-31
+### Cambiado
+- **Instalador ZIP más simple y ordenado**: al descomprimir el ZIP se crea una carpeta llamada **`PEC_V0.35.0`** (con la versión actual) que contiene únicamente **`Instalar_PEC.bat`** al frente y una subcarpeta **`Install/`** con todos los archivos necesarios (`PEC.html`, `PEC.ico`, `Abrir_PEC.bat`, `Actualizar_PEC.bat`, `CHANGELOG.md`, `LEEME.txt` y `Guia_Power_Automate_PEC.txt`). El instalador mantiene el mismo flujo de elegir la carpeta de destino y crear el acceso directo con el icono HD.
+- **Manuales actualizados** (app web y `PEC.html`) siguiendo la regla obligatoria de mantenimiento.
+
 ## [0.34.0] - 2026-12-31
 ### Agregado
 - **Manual de uso de PEC**: nuevo manual moderno y limpio integrado directamente en **Configuración general → Documentación de PEC → Manual** (tanto en la app web como en `PEC.html`). Incluye el logo oficial de PEC en la parte superior izquierda, índice interactivo, 9 secciones bilingües (ES/EN), botón **Imprimir / Guardar como PDF**, y pie de página fijo con la **versión de PEC** a la izquierda y la **fecha de emisión** a la derecha.

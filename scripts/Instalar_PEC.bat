@@ -11,10 +11,15 @@ echo Este instalador copia o actualiza UNICAMENTE los archivos del programa.
 echo Tus carpetas _Data, Projects e _Inbox NUNCA se borran ni se modifican.
 echo.
 
-set "SRC=%~dp0"
+set "BASE=%~dp0"
+if exist "%BASE%Install\PEC.html" (
+  set "SRC=%BASE%Install\"
+) else (
+  set "SRC=%BASE%"
+)
 if not exist "%SRC%PEC.html" (
-  echo [ERROR] No se encontro PEC.html junto a este instalador.
-  echo Extrae todo el archivo PEC_Instalador.zip antes de ejecutar Instalar_PEC.bat.
+  echo [ERROR] No se encontro PEC.html dentro de la carpeta Install\ ni junto a este instalador.
+  echo Extrae todo el archivo ZIP antes de ejecutar Instalar_PEC.bat.
   pause
   exit /b 1
 )
@@ -43,6 +48,7 @@ if /I not "%SRC%"=="%DEST%\" (
   copy /Y "%SRC%PEC.html" "%DEST%\PEC.html" >nul
   if exist "%SRC%Abrir_PEC.bat" copy /Y "%SRC%Abrir_PEC.bat" "%DEST%\Abrir_PEC.bat" >nul
   if exist "%SRC%Actualizar_PEC.bat" copy /Y "%SRC%Actualizar_PEC.bat" "%DEST%\Actualizar_PEC.bat" >nul
+  if exist "%SRC%CHANGELOG.md" copy /Y "%SRC%CHANGELOG.md" "%DEST%\CHANGELOG.md" >nul
   if exist "%SRC%LEEME.txt" copy /Y "%SRC%LEEME.txt" "%DEST%\LEEME.txt" >nul
   if exist "%SRC%Guia_Power_Automate_PEC.txt" copy /Y "%SRC%Guia_Power_Automate_PEC.txt" "%DEST%\Guia_Power_Automate_PEC.txt" >nul
   if exist "%SRC%PEC.ico" copy /Y "%SRC%PEC.ico" "%DEST%\PEC.ico" >nul

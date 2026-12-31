@@ -8,6 +8,20 @@ export interface ChangelogEntry {
 
 export const PEC_CHANGELOG: ChangelogEntry[] = [
   {
+    version: '0.35.0',
+    date: '2026-12-31',
+    changes: {
+      en: [
+        'Simplified the installer ZIP layout: unzipping creates PEC_V0.35.0/ with only Instalar_PEC.bat at the root and all runtime files neatly inside Install/.',
+        'Updated both user manuals with the new installer instructions.',
+      ],
+      es: [
+        'Se simplificó la estructura del ZIP instalador: al descomprimir crea PEC_V0.35.0/ con solo Instalar_PEC.bat al frente y los demás archivos dentro de la carpeta Install/.',
+        'Se actualizaron ambos manuales con las nuevas instrucciones de instalación.',
+      ],
+    },
+  },
+  {
     version: '0.34.0',
     date: '2026-12-31',
     changes: {

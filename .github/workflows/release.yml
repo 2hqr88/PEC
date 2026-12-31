@@ -33,21 +33,23 @@ jobs:
       - name: Prepare PEC_Instalador.zip
         shell: bash
         run: |
-          mkdir -p release_pkg
-          cp public/assets/aistudio/PEC_3c6f3fd7.html release_pkg/PEC.html
-          cp public/PEC.ico release_pkg/PEC.ico
-          cp scripts/Instalar_PEC.bat release_pkg/Instalar_PEC.bat
-          cp scripts/Abrir_PEC.bat release_pkg/Abrir_PEC.bat
-          cp scripts/Actualizar_PEC.bat release_pkg/Actualizar_PEC.bat
-          sed -i "s|TU-USUARIO/TU-REPO|${GITHUB_REPOSITORY}|g; s|2hqr88/PEC|${GITHUB_REPOSITORY}|g" release_pkg/PEC.html
-          sed -i "s|TU-USUARIO/TU-REPO|${GITHUB_REPOSITORY}|g; s|2hqr88/PEC|${GITHUB_REPOSITORY}|g" release_pkg/Actualizar_PEC.bat
-          cp public/assets/aistudio/LEEME_b64139b6.txt release_pkg/LEEME.txt
-          cp public/assets/aistudio/Guia_Power_Automate_PEC_c3a39ca2.txt release_pkg/Guia_Power_Automate_PEC.txt
-          cp CHANGELOG.md release_pkg/CHANGELOG.md
-          cd release_pkg && zip -r ../PEC_Instalador.zip . && cd ..
-          cp release_pkg/PEC.html ./PEC.html
-          cp release_pkg/PEC.ico ./PEC.ico
-          cp release_pkg/Actualizar_PEC.bat ./Actualizar_PEC.bat
+          VER="$(node -p "require('./package.json').version")"
+          ROOT="PEC_V${VER}"
+          rm -rf release_pkg && mkdir -p "release_pkg/${ROOT}/Install"
+          cp scripts/Instalar_PEC.bat "release_pkg/${ROOT}/Instalar_PEC.bat"
+          cp public/assets/aistudio/PEC_3c6f3fd7.html "release_pkg/${ROOT}/Install/PEC.html"
+          cp public/PEC.ico "release_pkg/${ROOT}/Install/PEC.ico"
+          cp scripts/Abrir_PEC.bat "release_pkg/${ROOT}/Install/Abrir_PEC.bat"
+          cp scripts/Actualizar_PEC.bat "release_pkg/${ROOT}/Install/Actualizar_PEC.bat"
+          sed -i "s|TU-USUARIO/TU-REPO|${GITHUB_REPOSITORY}|g; s|2hqr88/PEC|${GITHUB_REPOSITORY}|g" "release_pkg/${ROOT}/Install/PEC.html"
+          sed -i "s|TU-USUARIO/TU-REPO|${GITHUB_REPOSITORY}|g; s|2hqr88/PEC|${GITHUB_REPOSITORY}|g" "release_pkg/${ROOT}/Install/Actualizar_PEC.bat"
+          cp public/assets/aistudio/LEEME_b64139b6.txt "release_pkg/${ROOT}/Install/LEEME.txt"
+          cp public/assets/aistudio/Guia_Power_Automate_PEC_c3a39ca2.txt "release_pkg/${ROOT}/Install/Guia_Power_Automate_PEC.txt"
+          cp CHANGELOG.md "release_pkg/${ROOT}/Install/CHANGELOG.md"
+          cd release_pkg && zip -r ../PEC_Instalador.zip "${ROOT}" && cd ..
+          cp "release_pkg/${ROOT}/Install/PEC.html" ./PEC.html
+          cp "release_pkg/${ROOT}/Install/PEC.ico" ./PEC.ico
+          cp "release_pkg/${ROOT}/Install/Actualizar_PEC.bat" ./Actualizar_PEC.bat
           cd dist && zip -r ../PEC_Web_Dist.zip . && cd ..
 
       - name: Read app version
