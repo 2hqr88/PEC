@@ -8,6 +8,34 @@ export interface ChangelogEntry {
 
 export const PEC_CHANGELOG: ChangelogEntry[] = [
   {
+    version: '0.35.2',
+    date: '2026-12-31',
+    changes: {
+      en: [
+        'Back button now strictly returns to the exact previous screen you were working on; clicking the PEC logo takes you straight home to your active project/expense sheet.',
+        'Updated both user manuals.',
+      ],
+      es: [
+        'El botón Regresar ahora vuelve estrictamente a la pantalla anterior exacta; hacer clic en el logo de PEC te lleva directo al inicio del proyecto u hoja de gastos activa.',
+        'Se actualizaron ambos manuales.',
+      ],
+    },
+  },
+  {
+    version: '0.35.1',
+    date: '2026-12-31',
+    changes: {
+      en: [
+        'Added 4 translucent dashed placeholder slots inside PEC Documentation next to Manual for upcoming documents.',
+        'Updated both user manuals.',
+      ],
+      es: [
+        'Se agregaron 4 espacios semitransparentes con borde punteado dentro de Documentación de PEC junto al Manual para próximos documentos.',
+        'Se actualizaron ambos manuales.',
+      ],
+    },
+  },
+  {
     version: '0.35.0',
     date: '2026-12-31',
     changes: {

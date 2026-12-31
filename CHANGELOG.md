@@ -3,6 +3,16 @@
 Todos los cambios importantes de **PEC** se registran en este archivo.
 El formato sigue [Semantic Versioning](https://semver.org/lang/es/).
 
+## [0.35.2] - 2026-12-31
+### Mejorado
+- **Navegación con botón Regresar y Logo de PEC**: el botón **Regresar / Volver** ahora te devuelve exclusivamente a la **pantalla anterior** donde estabas trabajando (por ejemplo: Manual → Documentación → Configuración general → la pestaña exacta previa), mientras que hacer clic en el **logo de PEC** te lleva directo al inicio del **proyecto u hoja de gastos activa** (tanto en la app web como en `PEC.html`).
+- **Manuales actualizados** siguiendo la regla obligatoria de mantenimiento.
+
+## [0.35.1] - 2026-12-31
+### Agregado
+- **Espacios reservados en Documentación de PEC**: junto al **Manual** ahora se muestran 4 espacios semitransparentes con borde punteado reservados para próximos documentos (tanto en la app web como en `PEC.html`).
+- **Manuales actualizados** siguiendo la regla obligatoria de mantenimiento.
+
 ## [0.35.0] - 2026-12-31
 ### Cambiado
 - **Instalador ZIP más simple y ordenado**: al descomprimir el ZIP se crea una carpeta llamada **`PEC_V0.35.0`** (con la versión actual) que contiene únicamente **`Instalar_PEC.bat`** al frente y una subcarpeta **`Install/`** con todos los archivos necesarios (`PEC.html`, `PEC.ico`, `Abrir_PEC.bat`, `Actualizar_PEC.bat`, `CHANGELOG.md`, `LEEME.txt` y `Guia_Power_Automate_PEC.txt`). El instalador mantiene el mismo flujo de elegir la carpeta de destino y crear el acceso directo con el icono HD.

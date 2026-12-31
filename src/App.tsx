@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Copy,
   Download,
@@ -86,6 +86,32 @@ export default function App() {
   const [activeFolder, setActiveFolder] = useState<string>('');
   const [poFormat, setPoFormat] = useState<PoFormatRules>({ ...DEFAULT_PO_FORMAT });
   const [activeTab, setActiveTab] = useState<MainTab>('expenses');
+  const [tabHistory, setTabHistory] = useState<MainTab[]>([]);
+
+  const navigateTab = useCallback((next: MainTab) => {
+    setActiveTab((prev) => {
+      if (prev === next) return prev;
+      setTabHistory((h) => [...h.slice(-15), prev]);
+      return next;
+    });
+  }, []);
+
+  const goBackTab = useCallback(() => {
+    setTabHistory((h) => {
+      if (h.length === 0) {
+        setActiveTab('expenses');
+        return h;
+      }
+      const prev = h[h.length - 1];
+      setActiveTab(prev);
+      return h.slice(0, -1);
+    });
+  }, []);
+
+  const goProjectHome = useCallback(() => {
+    setTabHistory([]);
+    setActiveTab('expenses');
+  }, []);
   const [inboxWaiting, setInboxWaiting] = useState(0);
   const [isUpdating, setIsUpdating] = useState(false);
 
@@ -505,15 +531,15 @@ export default function App() {
         activeTab={activeTab}
         isUpdating={isUpdating}
         onConnect={handleConnectFolder}
-        onOpenUpdates={() => setActiveTab('updates')}
-        onOpenGeneral={() => setActiveTab('general')}
+        onOpenUpdates={() => navigateTab('updates')}
+        onOpenGeneral={() => navigateTab('general')}
         onQuickUpdate={handleQuickHeaderUpdate}
-        onGoHome={() => setActiveTab('expenses')}
+        onGoHome={goProjectHome}
       />
 
       <main className="mx-auto w-full max-w-[1600px] flex-1 px-4 py-4 sm:px-6">
         {activeTab === 'updates' ? (
-          <UpdatesPanel onBack={() => setActiveTab('expenses')} onToast={showToast} />
+          <UpdatesPanel onBack={goBackTab} onToast={showToast} />
         ) : activeTab === 'general' ? (
           <GeneralSettingsView
             lang={lang}
@@ -531,9 +557,9 @@ export default function App() {
               showToast('Default PO format restored');
             }}
             onConnectFolder={handleConnectFolder}
-            onOpenUpdates={() => setActiveTab('updates')}
+            onOpenUpdates={() => navigateTab('updates')}
             onToast={showToast}
-            onBack={() => setActiveTab('expenses')}
+            onBack={goBackTab}
           />
         ) : (
           <div className="space-y-4">

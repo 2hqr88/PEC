@@ -34,7 +34,8 @@ export function Header({
           type="button"
           onClick={onGoHome}
           className="flex shrink-0 items-center gap-3 text-left transition-opacity hover:opacity-85 cursor-pointer"
-          title="Project Expense Control"
+          title={t('Go to active project')}
+          aria-label={t('Go to active project')}
         >
           <svg
             viewBox="0 0 230 100"

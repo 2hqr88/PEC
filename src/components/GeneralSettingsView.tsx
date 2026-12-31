@@ -247,6 +247,27 @@ export function GeneralSettingsView({
               </div>
             </div>
           </button>
+
+          {[1, 2, 3, 4].map((slot) => (
+            <div
+              key={slot}
+              aria-disabled="true"
+              className="flex flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed border-[var(--pec-border)] p-6 text-center opacity-55 select-none"
+              style={{ backgroundColor: 'color-mix(in srgb, var(--pec-surface) 38%, transparent)' }}
+            >
+              <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-dashed border-[var(--pec-border)] bg-transparent">
+                <FileText className="h-7 w-7 text-[var(--pec-muted)] opacity-60" />
+              </div>
+              <div className="space-y-1">
+                <div className="text-sm font-semibold text-[var(--pec-muted)]">
+                  {t('Coming soon')}
+                </div>
+                <div className="text-xs text-[var(--pec-muted)] opacity-80">
+                  {t('Space reserved for future document')}
+                </div>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     );

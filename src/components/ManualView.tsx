@@ -74,6 +74,7 @@ const SECTIONS: ManualSection[] = [
         'Dashboard: visual summary of Net Value with PO vs. Invoiced vs. Authorized, broken down by Assy Line.',
         'Settings: sheet-level configuration (project metadata, currencies, exchange rates, Assy Lines, Documents, and Trash).',
         'Top-right icons: General Settings (PO Format, Documentation, Language, Theme, Updates) and the Refresh PEC icon (reloads current folder data without checking software updates).',
+        'Navigation: the Back button always returns to the exact previous screen you were working on, while clicking the PEC logo (top-left) returns directly to your active project expense sheet.',
       ],
       es: [
         'Haz clic en "+ Nueva hoja" para crear un proyecto con su propia carpeta, presupuesto, líneas y configuración.',
@@ -81,6 +82,7 @@ const SECTIONS: ManualSection[] = [
         'Tablero: resumen visual de Valor Neto con PO vs. Facturado vs. Autorizado por línea de ensamble.',
         'Configuración: ajustes propios de la hoja (datos del proyecto, monedas, tipos de cambio, líneas, Documentos y Papelera).',
         'Botones superiores derechos: Configuración general (Formato de PO, Documentación, Idioma, Tema, Actualizaciones) y Recargar PEC (solo recarga los datos de la carpeta conectada).',
+        'Navegación: el botón Regresar siempre te devuelve a la pantalla anterior exacta, mientras que el logo de PEC (arriba a la izquierda) regresa directo a la hoja de gastos del proyecto activo.',
       ],
     },
   },
@@ -180,14 +182,14 @@ const SECTIONS: ManualSection[] = [
     bullets: {
       en: [
         'PO Format: upload one sample PO PDF and click each field (PO#, PR#, Supplier, Currency, Net Value) to teach PEC your company layout.',
-        'PEC Documentation: opens this user manual, ready to read in English or Spanish and print/save as PDF.',
+        'PEC Documentation: opens the document library with this user manual and reserved spaces for future guides, ready to read in English or Spanish and print/save as PDF.',
         'Language: switches the entire interface and manual immediately between English and Spanish.',
         'Theme: choose Automatic, High contrast, Light, Dark, or Frutiger Aero.',
         'Updates: placed after Theme with a cloud-download icon to separate software updates from the header Refresh button.',
       ],
       es: [
         'Formato de PO: sube una PO PDF de ejemplo y haz clic en cada campo (PO#, PR#, Proveedor, Moneda, Valor Neto) para enseñarle a PEC el diseño de tu empresa.',
-        'Documentación de PEC: abre este manual de uso en español o inglés, listo para imprimir o guardar como PDF.',
+        'Documentación de PEC: abre la biblioteca de documentos con este manual de uso y espacios reservados para futuras guías, en español o inglés y listo para imprimir o guardar como PDF.',
         'Idioma: cambia al instante toda la interfaz y este manual entre español e inglés.',
         'Tema: elige Automático, Alto contraste, Claro, Oscuro o Frutiger Aero.',
         'Actualizaciones: ubicada después de Tema con icono de descarga en la nube para distinguirla claramente del botón Recargar del encabezado.',
