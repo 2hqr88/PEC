@@ -78,8 +78,14 @@ export async function resolveGithubRepo(
 export function validatePecHtmlBytes(bytes: ArrayBuffer | Uint8Array): boolean {
   try {
     const u8 = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
-    const head = new TextDecoder().decode(u8.slice(0, 1024));
-    return /<!doctype html/i.test(head) && /PEC/i.test(head);
+    if (u8.byteLength < 100) return false;
+    const decoder = new TextDecoder();
+    const head = decoder.decode(u8.slice(0, 2048));
+    if (!/<!doctype html/i.test(head)) return false;
+    if (/Project Expense Control|PEC/i.test(head)) return true;
+    // Fallback for builds with large embedded assets (e.g. high-res base64 favicon) inside <head>
+    const sample = decoder.decode(u8.slice(0, Math.min(u8.byteLength, 200_000)));
+    return /Project Expense Control|\bPEC\b/i.test(sample);
   } catch {
     return false;
   }
@@ -178,10 +184,11 @@ export async function checkGithubUpdate(
   }
 
   // 3. Check raw version files on detected default branch (plus main/master fallback)
+  const bust = `?t=${Date.now()}`;
   const branches = Array.from(new Set([defaultBranch, 'main', 'master']));
   for (const br of branches) {
     try {
-      const pkgRes = await fetch(`https://raw.githubusercontent.com/${repo}/${br}/package.json`, {
+      const pkgRes = await fetch(`https://raw.githubusercontent.com/${repo}/${br}/package.json${bust}`, {
         cache: 'no-store',
       });
       sawNetworkResponse = true;
@@ -196,7 +203,7 @@ export async function checkGithubUpdate(
     }
 
     try {
-      const tsRes = await fetch(`https://raw.githubusercontent.com/${repo}/${br}/src/types/pec.ts`, {
+      const tsRes = await fetch(`https://raw.githubusercontent.com/${repo}/${br}/src/types/pec.ts${bust}`, {
         cache: 'no-store',
       });
       sawNetworkResponse = true;
@@ -218,7 +225,7 @@ export async function checkGithubUpdate(
   if (!best) {
     try {
       const htmlRes = await fetch(
-        `https://raw.githubusercontent.com/${repo}/${defaultBranch}/public/assets/aistudio/PEC_3c6f3fd7.html`,
+        `https://raw.githubusercontent.com/${repo}/${defaultBranch}/public/assets/aistudio/PEC_3c6f3fd7.html${bust}`,
         { cache: 'no-store' }
       );
       sawNetworkResponse = true;
@@ -268,12 +275,13 @@ export async function downloadLatestPecHtml(rawRepo: string, branch = 'main'): P
   const repo = normalizeGithubRepo(rawRepo);
   if (!isValidGithubRepo(repo)) return null;
 
+  const bust = `?t=${Date.now()}`;
   const branches = Array.from(new Set([branch, 'main', 'master']));
   const urls = [
-    `https://github.com/${repo}/releases/latest/download/PEC.html`,
     ...branches.map(
-      (br) => `https://raw.githubusercontent.com/${repo}/${br}/public/assets/aistudio/PEC_3c6f3fd7.html`
+      (br) => `https://raw.githubusercontent.com/${repo}/${br}/public/assets/aistudio/PEC_3c6f3fd7.html${bust}`
     ),
+    `https://github.com/${repo}/releases/latest/download/PEC.html`,
   ];
 
   for (const url of urls) {

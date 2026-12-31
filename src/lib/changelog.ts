@@ -8,6 +8,20 @@ export interface ChangelogEntry {
 
 export const PEC_CHANGELOG: ChangelogEntry[] = [
   {
+    version: '0.33.1',
+    date: '2026-12-31',
+    changes: {
+      en: [
+        'Fixed "Could not download update." error caused by the HD embedded favicon pushing "PEC" past the first 1 KB during HTML validation.',
+        'Added a <!-- PEC --> marker in <head> so older installed versions (V0.31/V0.32) can update smoothly, and added cache-busting to GitHub raw fetches.',
+      ],
+      es: [
+        'Se corrigió el error "Could not download update." causado porque el icono HD incrustado desplazaba la palabra "PEC" fuera del primer KB en la validación.',
+        'Se agregó la marca <!-- PEC --> en el encabezado para que versiones anteriores (V0.31/V0.32) también puedan actualizarse, además de evitar caché antiguo de GitHub.',
+      ],
+    },
+  },
+  {
     version: '0.33.0',
     date: '2026-12-31',
     changes: {

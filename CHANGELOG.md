@@ -3,6 +3,11 @@
 Todos los cambios importantes de **PEC** se registran en este archivo.
 El formato sigue [Semantic Versioning](https://semver.org/lang/es/).
 
+## [0.33.1] - 2026-12-31
+### Corregido
+- **Descarga de actualizaciones desde GitHub (`Could not download update`)**: se corrigió la validación del archivo `PEC.html` descargado (el icono HD incrustado en el encabezado desplazaba la palabra `PEC` fuera del primer KB) y se añadió la etiqueta `<!-- PEC -->` al inicio del archivo para que incluso versiones anteriores instaladas puedan actualizarse sin errores.
+- **Descarga sin caché antiguo**: se priorizó `raw.githubusercontent.com` con parámetro anti-caché para evitar recibir versiones viejas tras publicar cambios.
+
 ## [0.33.0] - 2026-12-31
 ### Agregado
 - **Documentación de PEC en Configuración general**: nuevo botón/tarjeta bilingüe (**PEC Documentation / Documentación de PEC**) con submenú propio que incluye la primera opción **Manual** (sin enlace por ahora, lista para conectar la guía de uso más adelante).
