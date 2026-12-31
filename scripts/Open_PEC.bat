@@ -5,7 +5,7 @@ set "APP_DIR=%~dp0"
 set "HTML=%APP_DIR%PEC.html"
 
 if not exist "%HTML%" (
-  echo [ERROR] No se encontro "%HTML%".
+  echo [ERROR] "%HTML%" was not found.
   pause
   exit /b 1
 )

@@ -40,15 +40,15 @@ const SECTIONS: ManualSection[] = [
         'Open PEC in Microsoft Edge or Google Chrome and click "Connect OneDrive folder" to choose your PEC folder.',
         'PEC automatically creates and maintains three data folders: _Data (shared settings and PO format), Projects (one subfolder per expense sheet), and _Inbox (incoming PO PDFs from email).',
         'Never delete, rename, or manually move files inside _Data, Projects, or _Inbox — updates never touch those folders.',
-        'On Windows, launch PEC from Abrir_PEC.bat or your Desktop shortcut (PEC.lnk) for a clean app window with the HD PEC icon.',
-        'To install from the ZIP package, unzip it to get PEC_V<version>/ with Instalar_PEC.bat at the root and all program files neatly inside Install/. Double-click Instalar_PEC.bat, choose your destination folder, and it creates the Desktop shortcut with the HD icon automatically.',
+        'On Windows, launch PEC from Open_PEC.bat or your Desktop shortcut (PEC.lnk) for a clean app window with the HD PEC icon.',
+        'To install from the ZIP package, unzip it to get PEC_V<version>/ with Install_PEC.bat at the root and all program files neatly inside Install/. Double-click Install_PEC.bat, choose your destination folder, and it creates the Desktop shortcut with the HD icon automatically.',
       ],
       es: [
         'Abre PEC en Microsoft Edge o Google Chrome y haz clic en "Conectar carpeta de OneDrive" para elegir tu carpeta PEC.',
         'PEC crea y administra automáticamente tres carpetas de datos: _Data (configuración compartida y formato de PO), Projects (una subcarpeta por hoja) e _Inbox (POs recibidas por correo).',
         'Nunca borres, renombres ni muevas archivos dentro de _Data, Projects o _Inbox; las actualizaciones jamás modifican esas carpetas.',
-        'En Windows, abre PEC desde Abrir_PEC.bat o el acceso directo del escritorio (PEC.lnk) para usarlo en ventana dedicada con el icono HD.',
-        'Para instalar desde el ZIP, descomprímelo y verás la carpeta PEC_V<versión>/ con Instalar_PEC.bat afuera y todos los archivos del programa dentro de Install/. Haz doble clic en Instalar_PEC.bat, elige dónde alojar PEC y creará automáticamente el acceso directo con su icono HD.',
+        'En Windows, abre PEC desde Open_PEC.bat o el acceso directo del escritorio (PEC.lnk) para usarlo en ventana dedicada con el icono HD.',
+        'Para instalar desde el ZIP, descomprímelo y verás la carpeta PEC_V<versión>/ con Install_PEC.bat afuera y todos los archivos del programa dentro de Install/. Haz doble clic en Install_PEC.bat, elige dónde alojar PEC y creará automáticamente el acceso directo con su icono HD.',
       ],
     },
     tip: {
@@ -101,6 +101,7 @@ const SECTIONS: ManualSection[] = [
       en: [
         'Click "New Expense" to capture Station/Line, Supplier, Activity, Net Value (without tax), currency (USD/EUR/MXN), PR#, and PO#.',
         'Drag and drop PDFs directly onto Quotation, PO#, or Invoice cells — or click "+ PDF" to browse. Dropping a PO PDF automatically reads the PO# and details using your trained format.',
+        'Every attached invoice receives a fixed number formatted as (01), (02), etc., paired with its upload date in the Invoice Date column. Replacing an invoice updates only its date while keeping its exact number and position.',
         'Click any underlined Line / Station name (e.g., Sta05) to open its details pop-up showing saved WBS, CTN, and Cost Center / Internal Order, each with a one-click Copy button.',
         'SAP Approval shows the exact approval date and HH:MM time in two compact lines. Once an invoice PDF is attached, change the status to "Yes" to stamp the approval.',
         'Use the search box and filters (Stations/Lines, PO without invoice, Invoiced, PR without PO, No PO, Overdue alerts, Pending review) to find records immediately.',
@@ -109,6 +110,7 @@ const SECTIONS: ManualSection[] = [
       es: [
         'Haz clic en "Nuevo gasto" para capturar Estación/Línea, Proveedor, Actividad, Valor Neto (sin impuestos), moneda (USD/EUR/MXN), PR# y PO#.',
         'Arrastra y suelta PDFs directamente sobre las celdas de Cotización, PO# o Factura — o usa "+ PDF". Al subir el PDF de la PO, PEC lee automáticamente el PO# y sus datos.',
+        'Cada factura adjunta recibe un número fijo en formato (01), (02), etc., vinculado con su fecha en la columna Fecha de factura. Al reemplazar una factura solo se actualiza su fecha, conservando su número y posición.',
         'Haz clic en cualquier nombre de Línea / Estación subrayado (ej. Sta05) para ver su pop-up con WBS, CTN y Centro de Costos / Orden Interna, cada uno con botón Copiar.',
         'Aprobación SAP muestra fecha y hora (HH:MM) en dos renglones compactos. Cuando exista factura adjunta, cambia el estado a "Sí" para registrar la aprobación.',
         'Usa el buscador y los filtros (Estaciones/Líneas, PO sin factura, Facturado, PR sin PO, Sin PO, Alertas vencidas y Pendiente de revisión).',
@@ -130,12 +132,14 @@ const SECTIONS: ManualSection[] = [
     bullets: {
       en: [
         'The stacked progress bar compares Authorized budget against Net Value with PO (blue) and Net Value Invoiced (green).',
+        'Below that bar, expand "Monthly spending timeline" to view a color-coded cumulative bar by month against your Authorized amount (separate bar per year, starting at the first expense month through December and restarting in January for each new year). It starts collapsed by default and remembers how you last left it.',
         'Click the copy icon next to CapEx ID, OpEx ID, RFC, or any WBS in the table to copy the code straight to your clipboard.',
         'Export CSV opens your expense list cleanly in Excel. Report generates a formatted printable summary you can save as PDF.',
         'Export Project bundles the active sheet and all its PDFs into a single backup archive; Import Project restores it safely as a sheet.',
       ],
       es: [
         'La barra de progreso apilada compara el presupuesto Autorizado frente al Valor Neto con PO (azul) y Facturado (verde).',
+        'Debajo de esa barra, despliega "Línea de tiempo de gastos mensuales" para ver el gasto acumulado por mes y por color respecto al monto Autorizado (con una barra por año: desde el primer mes de gasto hasta diciembre, iniciando nueva barra en enero). Inicia contraída por defecto y recuerda si la dejaste abierta o cerrada.',
         'Usa el icono de copiar junto a CapEx ID, OpEx ID, RFC o cualquier WBS para copiar el código al portapapeles.',
         'Exportar CSV genera la lista lista para abrir en Excel. Reporte crea un resumen imprimible que puedes guardar como PDF.',
         'Exportar proyecto empaqueta la hoja activa y todos sus PDFs en un respaldo; Importar proyecto lo restaura de forma segura.',
@@ -212,14 +216,14 @@ const SECTIONS: ManualSection[] = [
         'Open General Settings → Updates to see your installed version, the exact folder currently running, and whether a newer version is available.',
         'Click "Update" to download the latest PEC.html. A safety backup (PEC.html.bak) is created automatically, and _Data, Projects, and _Inbox are never touched.',
         'Location protection: if the connected folder does not match the exact copy you opened (even when two folders are both named "PEC"), PEC stops and lets you pick the right folder before overwriting.',
-        'Use "From file" to apply a downloaded PEC.html or PEC_Instalador.zip manually, and "Version history" to read release notes for every version.',
+        'Use "From file" to apply a downloaded PEC.html or PEC_Installer.zip manually, and "Version history" to read release notes for every version.',
         'After updating, click "Restart PEC" to load the newly installed version.',
       ],
       es: [
         'Abre Configuración general → Actualizaciones para ver tu versión instalada, la ruta exacta que estás ejecutando y si hay una versión nueva disponible.',
         'Haz clic en "Actualizar" para descargar el último PEC.html. Se crea un respaldo automático (PEC.html.bak) y nunca se tocan _Data, Projects ni _Inbox.',
         'Protección de ubicación: si la carpeta conectada no coincide con la copia que abriste (incluso si ambas se llaman "PEC"), PEC se detiene y te deja elegir la carpeta correcta.',
-        'Usa "Desde archivo" para instalar manualmente un PEC.html o PEC_Instalador.zip, e "Historial" para consultar los cambios de cada versión.',
+        'Usa "Desde archivo" para instalar manualmente un PEC.html o PEC_Installer.zip, e "Historial" para consultar los cambios de cada versión.',
         'Al terminar, pulsa "Reiniciar PEC" para cargar la nueva versión.',
       ],
     },
@@ -239,12 +243,12 @@ const SECTIONS: ManualSection[] = [
       en: [
         'When your email rule saves PDFs into the _Inbox folder, PEC detects them automatically and displays a badge counter.',
         'Click "Email POs" to review each PDF, verify the extracted fields, and assign it directly to a project expense.',
-        'Refer to Guia_Power_Automate_PEC.txt inside the installer package to configure the Outlook → OneDrive flow.',
+        'Refer to Power_Automate_Guide_PEC.txt inside the installer package to configure the Outlook → OneDrive flow.',
       ],
       es: [
         'Cuando tu regla de correo guarda PDFs dentro de _Inbox, PEC los detecta automáticamente y muestra un contador en la barra.',
         'Haz clic en "POs de correo" para revisar cada PDF, confirmar los datos leídos y asignarlo a un gasto de proyecto.',
-        'Consulta Guia_Power_Automate_PEC.txt dentro del paquete instalador para configurar el flujo Outlook → OneDrive.',
+        'Consulta Power_Automate_Guide_PEC.txt dentro del paquete instalador para configurar el flujo Outlook → OneDrive.',
       ],
     },
   },

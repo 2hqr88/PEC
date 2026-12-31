@@ -361,7 +361,8 @@ export default function App() {
   const handleUploadFile = async (
     row: ExpenseRow,
     kind: 'Quotation' | 'PO' | 'Invoice',
-    file: File
+    file: File,
+    slotIdx?: number
   ) => {
     if (!currentProject || !activeFolder) return;
     let folder = row.folder || `${safeFileName(row.po || 'NOPO')}`;
@@ -382,8 +383,14 @@ export default function App() {
         if (kind === 'Quotation') {
           return { ...r, folder, quotes: [...(r.quotes || []), { file: relPath, date: nowIso }] };
         }
-        const existingInv = (r.invoices || []).filter((i) => i.file);
-        return { ...r, folder, invoices: [...existingInv, { file: relPath, date: nowIso }] };
+        const nextInv = [...(r.invoices || [])];
+        if (typeof slotIdx === 'number' && slotIdx >= 0 && slotIdx < nextInv.length) {
+          // Replace in place: keep slot number and position, update only the date
+          nextInv[slotIdx] = { file: relPath, date: nowIso };
+        } else {
+          nextInv.push({ file: relPath, date: nowIso });
+        }
+        return { ...r, folder, invoices: nextInv };
       }),
     };
     await persistCurrentProject(activeFolder, updated);
@@ -475,7 +482,7 @@ export default function App() {
     try {
       const savedRepo = localStorage.getItem('pecGithubRepo') || '2hqr88/PEC';
       await downloadInstallerZip(savedRepo, 'main');
-      showToast('PEC_Instalador.zip descargado');
+      showToast('PEC_Installer.zip descargado');
     } catch {
       showToast('No se pudo generar el ZIP');
     }
@@ -593,7 +600,7 @@ export default function App() {
                   className="pec-surface inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-semibold hover:bg-[var(--pec-subtle)] cursor-pointer"
                 >
                   <FileArchive className="h-3.5 w-3.5" style={{ color: 'var(--pec-accent)' }} />
-                  <span>PEC_Instalador.zip</span>
+                  <span>PEC_Installer.zip</span>
                 </button>
                 <button
                   type="button"
@@ -797,7 +804,13 @@ export default function App() {
                 )}
 
                 {activeTab === 'dashboard' && (
-                  <DashboardView data={currentProject} t={t} onCopy={handleCopy} />
+                  <DashboardView
+                    data={currentProject}
+                    projectKey={activeFolder}
+                    lang={lang}
+                    t={t}
+                    onCopy={handleCopy}
+                  />
                 )}
 
                 {activeTab === 'settings' && (

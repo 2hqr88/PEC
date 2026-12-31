@@ -1,16 +1,62 @@
-import { Copy } from 'lucide-react';
-import { useMemo } from 'react';
-import type { ProjectData } from '../types/pec';
+import { ChevronDown, ChevronRight, Copy } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import type { LangMode, ProjectData } from '../types/pec';
 import { formatMoney } from '../types/pec';
 
 interface DashboardViewProps {
   data: ProjectData;
+  projectKey: string;
+  lang: LangMode;
   t: (key: string) => string;
   onCopy: (text: string, label: string) => void;
 }
 
-export function DashboardView({ data, t, onCopy }: DashboardViewProps) {
+const MONTH_COLORS = [
+  '#2563eb', // Jan
+  '#0891b2', // Feb
+  '#059669', // Mar
+  '#65a30d', // Apr
+  '#ca8a04', // May
+  '#ea580c', // Jun
+  '#dc2626', // Jul
+  '#db2777', // Aug
+  '#9333ea', // Sep
+  '#4f46e5', // Oct
+  '#0d9488', // Nov
+  '#1e3a8a', // Dec
+];
+
+const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const MONTHS_ES = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+
+function readTimelineOpen(projectKey: string): boolean {
+  try {
+    return localStorage.getItem(`pecDashMonthlyOpen:${projectKey}`) === '1';
+  } catch {
+    return false;
+  }
+}
+
+export function DashboardView({ data, projectKey, lang, t, onCopy }: DashboardViewProps) {
   const baseCur = data.meta.currency || 'USD';
+  const monthNames = lang === 'es' ? MONTHS_ES : MONTHS_EN;
+  const [timelineOpen, setTimelineOpen] = useState(() => readTimelineOpen(projectKey));
+
+  useEffect(() => {
+    setTimelineOpen(readTimelineOpen(projectKey));
+  }, [projectKey]);
+
+  const toggleTimeline = () => {
+    setTimelineOpen((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem(`pecDashMonthlyOpen:${projectKey}`, next ? '1' : '0');
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  };
 
   const summary = useMemo(() => {
     let withPo = 0;
@@ -48,6 +94,111 @@ export function DashboardView({ data, t, onCopy }: DashboardViewProps) {
       pctTotal: auth > 0 ? (total / auth) * 100 : 0,
       lines: [...byLine.entries()],
     };
+  }, [data]);
+
+  const monthlyByYear = useMemo(() => {
+    const auth = data.meta.authorized || 0;
+    const buckets = new Map<string, { year: number; month: number; amount: number; count: number }>();
+    let minKey: number | null = null;
+    let maxKey: number | null = null;
+
+    for (const r of data.rows) {
+      const countsInTotal = Boolean(r.sapDate || r.po || r.poFile);
+      if (!countsInTotal) continue;
+      const amt = Number(r.real) || 0;
+      if (amt <= 0) continue;
+
+      const rawDate =
+        r.created ||
+        r.prDate ||
+        (r.invoices || []).find((i) => i.file && i.date)?.date ||
+        r.sapDate ||
+        (r.id > 1e12 ? new Date(r.id).toISOString() : null);
+      if (!rawDate) continue;
+      const d = new Date(rawDate);
+      if (Number.isNaN(d.getTime())) continue;
+
+      const year = d.getFullYear();
+      const month = d.getMonth();
+      const sortKey = year * 12 + month;
+      if (minKey === null || sortKey < minKey) minKey = sortKey;
+      if (maxKey === null || sortKey > maxKey) maxKey = sortKey;
+
+      const k = `${year}-${month}`;
+      const existing = buckets.get(k) || { year, month, amount: 0, count: 0 };
+      existing.amount += amt;
+      existing.count += 1;
+      buckets.set(k, existing);
+    }
+
+    if (minKey === null || maxKey === null) return [];
+
+    const firstYear = Math.floor(minKey / 12);
+    const firstMonth = minKey % 12;
+    const lastYear = Math.floor(maxKey / 12);
+
+    const totalProject = [...buckets.values()].reduce((acc, b) => acc + b.amount, 0);
+    const denom = auth > 0 ? auth : Math.max(1, totalProject);
+
+    let runningProject = 0;
+    const years: Array<{
+      year: number;
+      startMonth: number;
+      yearTotal: number;
+      yearPct: number;
+      cumProjectEnd: number;
+      cumProjectPct: number;
+      months: Array<{
+        month: number;
+        amount: number;
+        count: number;
+        pct: number;
+        widthPct: number;
+        color: string;
+        cumYear: number;
+        cumProject: number;
+      }>;
+    }> = [];
+
+    for (let y = firstYear; y <= lastYear; y++) {
+      const startMonth = y === firstYear ? firstMonth : 0;
+      let yearTotal = 0;
+      let usedWidth = 0;
+      const months: (typeof years)[number]['months'] = [];
+
+      for (let m = startMonth; m <= 11; m++) {
+        const b = buckets.get(`${y}-${m}`);
+        const amount = b ? b.amount : 0;
+        const count = b ? b.count : 0;
+        yearTotal += amount;
+        runningProject += amount;
+        const pct = denom > 0 ? (amount / denom) * 100 : 0;
+        const widthPct = Math.max(0, Math.min(100 - usedWidth, pct));
+        usedWidth += widthPct;
+        months.push({
+          month: m,
+          amount,
+          count,
+          pct,
+          widthPct,
+          color: MONTH_COLORS[m],
+          cumYear: yearTotal,
+          cumProject: runningProject,
+        });
+      }
+
+      years.push({
+        year: y,
+        startMonth,
+        yearTotal,
+        yearPct: denom > 0 ? (yearTotal / denom) * 100 : 0,
+        cumProjectEnd: runningProject,
+        cumProjectPct: denom > 0 ? (runningProject / denom) * 100 : 0,
+        months,
+      });
+    }
+
+    return years;
   }, [data]);
 
   return (
@@ -146,6 +297,125 @@ export function DashboardView({ data, t, onCopy }: DashboardViewProps) {
             <span className="font-mono-num font-bold">{summary.pctTotal.toFixed(1)}%</span>
           </div>
         </div>
+      </div>
+
+      {/* Collapsible Monthly Spending Timeline (persisted per project, collapsed by default) */}
+      <div className="pec-surface overflow-hidden rounded-lg border">
+        <button
+          type="button"
+          onClick={toggleTimeline}
+          aria-expanded={timelineOpen}
+          className="flex w-full items-center justify-between gap-3 px-5 py-3 text-left transition-colors hover:bg-[var(--pec-subtle)] cursor-pointer"
+        >
+          <div className="flex items-center gap-2.5">
+            {timelineOpen ? (
+              <ChevronDown className="h-4 w-4 shrink-0" style={{ color: 'var(--pec-accent)' }} />
+            ) : (
+              <ChevronRight className="h-4 w-4 shrink-0" style={{ color: 'var(--pec-accent)' }} />
+            )}
+            <span className="text-sm font-semibold">{t('Monthly spending timeline')}</span>
+            {monthlyByYear.length > 0 && (
+              <span className="font-mono-num text-xs text-[var(--pec-muted)]">
+                ({monthlyByYear.length === 1
+                  ? `${monthlyByYear[0].year}`
+                  : `${monthlyByYear[0].year} – ${monthlyByYear[monthlyByYear.length - 1].year}`})
+              </span>
+            )}
+          </div>
+          <span className="font-mono-num text-xs font-semibold text-[var(--pec-muted)]">
+            {formatMoney(summary.total, baseCur)} · {summary.pctTotal.toFixed(1)}%
+          </span>
+        </button>
+
+        {timelineOpen && (
+          <div className="space-y-5 border-t border-[var(--pec-border)] px-5 py-4">
+            {monthlyByYear.length === 0 ? (
+              <div className="text-xs text-[var(--pec-muted)]">{t('No dated expenses yet.')}</div>
+            ) : (
+              monthlyByYear.map((yr) => (
+                <div key={yr.year} className="space-y-2.5">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <span
+                        className="font-mono-num inline-flex items-center rounded px-2 py-0.5 text-xs font-bold text-white"
+                        style={{ backgroundColor: 'var(--pec-accent)' }}
+                      >
+                        {yr.year}
+                      </span>
+                      <span className="text-xs text-[var(--pec-muted)]">
+                        {monthNames[yr.startMonth]} – {monthNames[11]} {yr.year}
+                      </span>
+                    </div>
+                    <div className="font-mono-num flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+                      <span>
+                        <span className="text-[var(--pec-muted)]">{t('Year total')}: </span>
+                        <strong>{formatMoney(yr.yearTotal, baseCur)}</strong>{' '}
+                        <span className="text-[var(--pec-muted)]">
+                          ({yr.yearPct.toFixed(1)}% {summary.auth > 0 ? t('of Authorized') : ''})
+                        </span>
+                      </span>
+                      {monthlyByYear.length > 1 && (
+                        <span className="text-[var(--pec-muted)]">
+                          {t('Cumulative')}: <strong className="text-[var(--pec-text)]">{formatMoney(yr.cumProjectEnd, baseCur)}</strong> ({yr.cumProjectPct.toFixed(1)}%)
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Cumulative stacked bar for this year */}
+                  <div className="pec-subtle flex h-6 w-full overflow-hidden rounded-md border">
+                    {yr.months.map((m) =>
+                      m.widthPct > 0 ? (
+                        <div
+                          key={m.month}
+                          className="flex h-full items-center justify-center overflow-hidden text-[10px] font-bold text-white transition-all first:rounded-l-sm"
+                          style={{
+                            width: `${m.widthPct}%`,
+                            backgroundColor: m.color,
+                            borderRight: '1px solid rgba(255,255,255,0.28)',
+                          }}
+                          title={`${monthNames[m.month]} ${yr.year}: ${formatMoney(m.amount, baseCur)} (${m.pct.toFixed(1)}%) · ${t('Cumulative')}: ${formatMoney(m.cumProject, baseCur)}`}
+                        >
+                          {m.widthPct >= 7 ? monthNames[m.month] : ''}
+                        </div>
+                      ) : null
+                    )}
+                  </div>
+
+                  {/* Month-by-month timeline legend */}
+                  <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+                    {yr.months.map((m) => {
+                      const active = m.amount > 0;
+                      return (
+                        <div
+                          key={m.month}
+                          className={`rounded-md border px-2 py-1.5 text-[11px] ${active ? 'pec-surface' : 'border-dashed border-[var(--pec-border)] opacity-50'}`}
+                          title={`${monthNames[m.month]} ${yr.year}: ${formatMoney(m.amount, baseCur)} (${m.pct.toFixed(1)}%)`}
+                        >
+                          <div className="flex items-center gap-1.5">
+                            <span
+                              className="inline-block h-2.5 w-2.5 shrink-0 rounded-xs"
+                              style={{ backgroundColor: m.color }}
+                            />
+                            <span className="font-semibold">{monthNames[m.month]}</span>
+                            {active && (
+                              <span className="font-mono-num ml-auto text-[10px] text-[var(--pec-muted)]">
+                                {m.pct.toFixed(1)}%
+                              </span>
+                            )}
+                          </div>
+                          <div className="font-mono-num mt-0.5 truncate font-semibold">
+                            {active ? formatMoney(m.amount, baseCur) : '—'}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
+        )}
       </div>
 
       {/* Per-line breakdown */}

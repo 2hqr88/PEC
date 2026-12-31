@@ -30,26 +30,26 @@ jobs:
           VITE_GITHUB_REPO: ${{ github.repository }}
         run: npm run build
 
-      - name: Prepare PEC_Instalador.zip
+      - name: Prepare PEC_Installer.zip
         shell: bash
         run: |
           VER="$(node -p "require('./package.json').version")"
           ROOT="PEC_V${VER}"
           rm -rf release_pkg && mkdir -p "release_pkg/${ROOT}/Install"
-          cp scripts/Instalar_PEC.bat "release_pkg/${ROOT}/Instalar_PEC.bat"
+          cp scripts/Install_PEC.bat "release_pkg/${ROOT}/Install_PEC.bat"
           cp public/assets/aistudio/PEC_3c6f3fd7.html "release_pkg/${ROOT}/Install/PEC.html"
           cp public/PEC.ico "release_pkg/${ROOT}/Install/PEC.ico"
-          cp scripts/Abrir_PEC.bat "release_pkg/${ROOT}/Install/Abrir_PEC.bat"
-          cp scripts/Actualizar_PEC.bat "release_pkg/${ROOT}/Install/Actualizar_PEC.bat"
+          cp scripts/Open_PEC.bat "release_pkg/${ROOT}/Install/Open_PEC.bat"
+          cp scripts/Update_PEC.bat "release_pkg/${ROOT}/Install/Update_PEC.bat"
           sed -i "s|TU-USUARIO/TU-REPO|${GITHUB_REPOSITORY}|g; s|2hqr88/PEC|${GITHUB_REPOSITORY}|g" "release_pkg/${ROOT}/Install/PEC.html"
-          sed -i "s|TU-USUARIO/TU-REPO|${GITHUB_REPOSITORY}|g; s|2hqr88/PEC|${GITHUB_REPOSITORY}|g" "release_pkg/${ROOT}/Install/Actualizar_PEC.bat"
-          cp public/assets/aistudio/LEEME_b64139b6.txt "release_pkg/${ROOT}/Install/LEEME.txt"
-          cp public/assets/aistudio/Guia_Power_Automate_PEC_c3a39ca2.txt "release_pkg/${ROOT}/Install/Guia_Power_Automate_PEC.txt"
+          sed -i "s|TU-USUARIO/TU-REPO|${GITHUB_REPOSITORY}|g; s|2hqr88/PEC|${GITHUB_REPOSITORY}|g" "release_pkg/${ROOT}/Install/Update_PEC.bat"
+          cp public/assets/aistudio/LEEME_b64139b6.txt "release_pkg/${ROOT}/Install/README.txt"
+          cp public/assets/aistudio/Guia_Power_Automate_PEC_c3a39ca2.txt "release_pkg/${ROOT}/Install/Power_Automate_Guide_PEC.txt"
           cp CHANGELOG.md "release_pkg/${ROOT}/Install/CHANGELOG.md"
-          cd release_pkg && zip -r ../PEC_Instalador.zip "${ROOT}" && cd ..
+          cd release_pkg && zip -r ../PEC_Installer.zip "${ROOT}" && cd ..
           cp "release_pkg/${ROOT}/Install/PEC.html" ./PEC.html
           cp "release_pkg/${ROOT}/Install/PEC.ico" ./PEC.ico
-          cp "release_pkg/${ROOT}/Install/Actualizar_PEC.bat" ./Actualizar_PEC.bat
+          cp "release_pkg/${ROOT}/Install/Update_PEC.bat" ./Update_PEC.bat
           cd dist && zip -r ../PEC_Web_Dist.zip . && cd ..
 
       - name: Read app version
@@ -61,11 +61,11 @@ jobs:
         with:
           name: PEC-packages
           path: |
-            PEC_Instalador.zip
+            PEC_Installer.zip
             PEC_Web_Dist.zip
             PEC.html
             PEC.ico
-            Actualizar_PEC.bat
+            Update_PEC.bat
 
       - name: Publish latest GitHub Release
         if: github.event_name == 'push'
@@ -74,13 +74,13 @@ jobs:
           tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'latest' }}
           name: "PEC V${{ steps.pkg.outputs.version }}"
           body: |
-            PEC **V${{ steps.pkg.outputs.version }}** — paquete actualizado automáticamente desde `${{ github.sha }}`.
-            - Descarga **PEC_Instalador.zip** (incluye `PEC.ico` HD multi-resolución y `CHANGELOG.md`).
-            - Actualiza directamente desde **Configuración general → Actualizaciones** dentro de la aplicación, o con **Actualizar_PEC.bat** sin tocar `_Data`, `Projects` ni `_Inbox`.
+            PEC **V${{ steps.pkg.outputs.version }}** — automated package from `${{ github.sha }}`.
+            - Download **PEC_Installer.zip** (`PEC_V${{ steps.pkg.outputs.version }}/Install_PEC.bat` + `Install/`).
+            - Update directly from **General Settings → Updates** inside PEC, or run **Update_PEC.bat** without touching `_Data`, `Projects`, or `_Inbox`.
           files: |
-            PEC_Instalador.zip
+            PEC_Installer.zip
             PEC_Web_Dist.zip
             PEC.html
             PEC.ico
-            Actualizar_PEC.bat
+            Update_PEC.bat
           make_latest: "true"

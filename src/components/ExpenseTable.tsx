@@ -20,6 +20,7 @@ import {
   computeRequiredMissing,
   daysSince,
   formatDateShort,
+  formatInvoiceNum,
   formatMoney,
   formatTimeShort,
   otherCurrencies,
@@ -439,8 +440,11 @@ export function ExpenseTable({
             ) : (
               filteredRows.map((row) => {
                 const quotes = (row.quotes || []).filter((q) => q.file);
-                const invoices = (row.invoices || []).filter((inv) => inv.file);
-                const hasInv = invoices.length > 0;
+                const rawInvoices = row.invoices || [];
+                const numberedInvoices = rawInvoices
+                  .map((inv, idx) => ({ inv, idx }))
+                  .filter((entry) => Boolean(entry.inv?.file));
+                const hasInv = numberedInvoices.length > 0;
                 const isDupPo = Boolean(row.po && stats.dupPos.has(row.po.trim()));
                 const isDupPr = Boolean(row.pr && stats.dupPrs.has(row.pr.trim()));
                 const isOverdue = Boolean(row.po && !hasInv && row.prDate && daysSince(row.prDate) >= 15);
@@ -588,30 +592,57 @@ export function ExpenseTable({
                         setDragKey(`inv-${row.id}`);
                       }}
                       onDragLeave={() => setDragKey(null)}
-                      onDrop={(e) => handleDrop(e, row, 'Invoice', invoices.length)}
+                      onDrop={(e) => handleDrop(e, row, 'Invoice', rawInvoices.length)}
                     >
                       <div className="flex flex-col items-center gap-1">
-                        {invoices.map((inv, idx) => (
+                        {numberedInvoices.map(({ inv, idx }) => {
+                          const numLabel = formatInvoiceNum(idx);
+                          return (
+                            <div
+                              key={idx}
+                              className="flex items-center gap-1"
+                              onDragOver={(e) => {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                setDragKey(`inv-${row.id}-${idx}`);
+                              }}
+                              onDragLeave={() => setDragKey(null)}
+                              onDrop={(e) => {
+                                e.stopPropagation();
+                                handleDrop(e, row, 'Invoice', idx);
+                              }}
+                            >
+                              <button
+                                type="button"
+                                onClick={() => inv.file && onViewFile(inv.file, `${t('Invoice')} ${numLabel} · ${row.prov}`)}
+                                className={`inline-flex items-center gap-1 rounded border px-2 py-0.5 text-xs font-semibold cursor-pointer ${dragKey === `inv-${row.id}-${idx}` ? 'outline-2 outline-dashed outline-[var(--pec-accent)]' : ''}`}
+                                style={{
+                                  borderColor: 'var(--pec-ok-bar)',
+                                  color: 'var(--pec-ok-text)',
+                                  backgroundColor: 'var(--pec-ok-bg)',
+                                }}
+                                title={`${t('Invoice')} ${numLabel}`}
+                              >
+                                <span className="font-mono-num">{numLabel}</span>
+                                <Eye className="h-3 w-3" />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => triggerFilePick(row, 'Invoice', idx)}
+                                className="rounded border border-[var(--pec-border)] px-1.5 py-0.5 text-[10px] text-[var(--pec-muted)] hover:border-[var(--pec-accent)] hover:text-[var(--pec-accent)] cursor-pointer"
+                                title={`${t('Replace invoice')} ${numLabel}`}
+                              >
+                                ↺
+                              </button>
+                            </div>
+                          );
+                        })}
+                        {rawInvoices.length < 12 && (
                           <button
-                            key={idx}
                             type="button"
-                            onClick={() => inv.file && onViewFile(inv.file, `${t('Invoice')} #${idx + 1} · ${row.prov}`)}
-                            className="inline-flex items-center gap-1 rounded border px-2 py-0.5 text-xs font-semibold cursor-pointer"
-                            style={{
-                              borderColor: 'var(--pec-ok-bar)',
-                              color: 'var(--pec-ok-text)',
-                              backgroundColor: 'var(--pec-ok-bg)',
-                            }}
-                          >
-                            <Eye className="h-3 w-3" />
-                            <span>{invoices.length > 1 ? `#${idx + 1}` : t('View')}</span>
-                          </button>
-                        ))}
-                        {invoices.length < 12 && (
-                          <button
-                            type="button"
-                            onClick={() => triggerFilePick(row, 'Invoice', invoices.length)}
+                            onClick={() => triggerFilePick(row, 'Invoice', rawInvoices.length)}
                             className="inline-flex items-center gap-1 rounded border border-[var(--pec-border)] px-1.5 py-0.5 text-[11px] text-[var(--pec-muted)] hover:border-[var(--pec-accent)] hover:text-[var(--pec-accent)] cursor-pointer"
+                            title={t('Add invoice PDF')}
                           >
                             <Upload className="h-3 w-3" />
                             <span>+ PDF</span>
@@ -620,8 +651,27 @@ export function ExpenseTable({
                       </div>
                     </td>
 
-                    <td className="font-mono-num px-3 py-2.5 text-center text-xs text-[var(--pec-muted)]">
-                      {hasInv ? formatDateShort(invoices[0].date, lang) : '—'}
+                    <td className="font-mono-num px-2.5 py-2.5 text-center text-xs text-[var(--pec-muted)]">
+                      {hasInv ? (
+                        <div className="flex flex-col items-center gap-1">
+                          {numberedInvoices.map(({ inv, idx }) => (
+                            <div
+                              key={idx}
+                              className="inline-flex items-center gap-1 whitespace-nowrap rounded px-1.5 py-0.5 text-[11px]"
+                              style={{
+                                backgroundColor: 'var(--pec-ok-bg)',
+                                color: 'var(--pec-ok-text)',
+                              }}
+                              title={`${t('Invoice')} ${formatInvoiceNum(idx)} · ${formatDateShort(inv.date, lang)}`}
+                            >
+                              <span className="font-bold">{formatInvoiceNum(idx)}</span>
+                              <span>{formatDateShort(inv.date, lang)}</span>
+                            </div>
+                          ))}
+                        </div>
+                      ) : (
+                        '—'
+                      )}
                     </td>
 
                     <td className="px-3 py-2.5 text-center text-xs">

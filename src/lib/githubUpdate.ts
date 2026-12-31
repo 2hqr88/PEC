@@ -39,21 +39,23 @@ export async function resolveGithubRepo(
   }
 
   if (dirHandle) {
-    try {
-      const batFh = await dirHandle.getFileHandle('Actualizar_PEC.bat');
-      const batText = await (await batFh.getFile()).text();
-      const match = batText.match(/set\s+"?GITHUB_REPO=([^"\r\n]+)"?/i);
-      if (match?.[1] && isValidGithubRepo(match[1])) {
-        const detected = normalizeGithubRepo(match[1]);
-        try {
-          localStorage.setItem('pecGithubRepo', detected);
-        } catch {
-          // ignore storage errors
+    for (const batName of ['Update_PEC.bat', 'Actualizar_PEC.bat']) {
+      try {
+        const batFh = await dirHandle.getFileHandle(batName);
+        const batText = await (await batFh.getFile()).text();
+        const match = batText.match(/set\s+"?GITHUB_REPO=([^"\r\n]+)"?/i);
+        if (match?.[1] && isValidGithubRepo(match[1])) {
+          const detected = normalizeGithubRepo(match[1]);
+          try {
+            localStorage.setItem('pecGithubRepo', detected);
+          } catch {
+            // ignore storage errors
+          }
+          return detected;
         }
-        return detected;
+      } catch {
+        // updater script not present in connected folder
       }
-    } catch {
-      // Actualizar_PEC.bat not present in connected folder
     }
   }
 

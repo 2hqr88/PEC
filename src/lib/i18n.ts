@@ -148,6 +148,13 @@ const ES_DICT: Record<string, string> = {
   'Invoice currency': 'Moneda de la factura',
   'PR# (purchase requisition)': 'PR# (requisición de compra)',
   'PO# (purchase order)': 'PO# (orden de compra)',
+  'Monthly spending timeline': 'Línea de tiempo de gastos mensuales',
+  'of Authorized': 'de lo autorizado',
+  'Year total': 'Total del año',
+  'Cumulative': 'Acumulado',
+  'No dated expenses yet.': 'Aún no hay gastos registrados.',
+  'Replace invoice': 'Reemplazar factura',
+  'Add invoice PDF': 'Agregar PDF de factura',
   'Enter the Net Value (without tax), as shown in the PO.': 'Captura el valor neto (sin impuestos), como aparece en la PO.',
 };
 

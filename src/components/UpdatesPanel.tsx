@@ -49,9 +49,9 @@ export function UpdatesPanel({ onBack, onToast }: UpdatesPanelProps) {
     setBuildingZip(true);
     try {
       await downloadInstallerZip(repo || '2hqr88/PEC', branch || 'main');
-      onToast('PEC_Instalador.zip descargado');
+      onToast('PEC_Installer.zip descargado');
     } catch {
-      onToast('No se pudo generar PEC_Instalador.zip');
+      onToast('No se pudo generar PEC_Installer.zip');
     } finally {
       setBuildingZip(false);
     }
@@ -108,8 +108,8 @@ git push -u origin ${branch || 'main'}`;
             </div>
             <p className="text-sm text-[var(--pec-muted)]">
               Al escribir tu <span className="font-mono-num">usuario/repo</span>, el archivo{' '}
-              <span className="font-mono-num">Actualizar_PEC.bat</span> y el paquete{' '}
-              <span className="font-mono-num">PEC_Instalador.zip</span> quedan preconfigurados para descargar tu última versión en un clic.
+              <span className="font-mono-num">Update_PEC.bat</span> y el paquete{' '}
+              <span className="font-mono-num">PEC_Installer.zip</span> quedan preconfigurados para descargar tu última versión en un clic.
             </p>
           </div>
           <div
@@ -155,13 +155,14 @@ git push -u origin ${branch || 'main'}`;
           <div className="space-y-1.5">
             <div className="flex items-center gap-2 font-semibold">
               <FileArchive className="h-4 w-4" style={{ color: 'var(--pec-accent)' }} />
-              <span>PEC_Instalador.zip (completo)</span>
+              <span>PEC_Installer.zip (completo)</span>
             </div>
             <p className="text-sm text-[var(--pec-muted)]">
               Incluye <span className="font-mono-num">PEC.html</span> offline (PDF.js integrado),{' '}
-              <span className="font-mono-num">Instalar_PEC.bat</span>,{' '}
-              <span className="font-mono-num">Abrir_PEC.bat</span>,{' '}
-              <span className="font-mono-num">Actualizar_PEC.bat</span>, <span className="font-mono-num">LEEME.txt</span> y guía de Power Automate.
+              <span className="font-mono-num">Install_PEC.bat</span>,{' '}
+              <span className="font-mono-num">Open_PEC.bat</span>,{' '}
+              <span className="font-mono-num">Update_PEC.bat</span>, <span className="font-mono-num">README.txt</span> y{' '}
+              <span className="font-mono-num">Power_Automate_Guide_PEC.txt</span>.
             </p>
           </div>
           <button
@@ -172,7 +173,7 @@ git push -u origin ${branch || 'main'}`;
             style={{ backgroundColor: 'var(--pec-accent)' }}
           >
             {buildingZip ? <RefreshCw className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
-            <span>{buildingZip ? 'Generando ZIP...' : 'Descargar PEC_Instalador.zip'}</span>
+            <span>{buildingZip ? 'Generando ZIP...' : 'Descargar PEC_Installer.zip'}</span>
           </button>
         </div>
 
@@ -180,7 +181,7 @@ git push -u origin ${branch || 'main'}`;
           <div className="space-y-1.5">
             <div className="flex items-center gap-2 font-semibold">
               <RefreshCw className="h-4 w-4" style={{ color: 'var(--pec-ok-bar)' }} />
-              <span>Actualizar_PEC.bat (actualización en 1 clic)</span>
+              <span>Update_PEC.bat (actualización en 1 clic)</span>
             </div>
             <p className="text-sm text-[var(--pec-muted)]">
               Colócalo en tu carpeta PEC de OneDrive. Descarga el último <span className="font-mono-num">PEC.html</span> desde{' '}
@@ -190,26 +191,26 @@ git push -u origin ${branch || 'main'}`;
           <button
             type="button"
             onClick={() => {
-              downloadTextFile(generateActualizarBat(normalizedRepo, branch), 'Actualizar_PEC.bat');
-              onToast('Actualizar_PEC.bat descargado');
+              downloadTextFile(generateActualizarBat(normalizedRepo, branch), 'Update_PEC.bat');
+              onToast('Update_PEC.bat descargado');
             }}
             className="pec-surface inline-flex items-center justify-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-semibold hover:bg-[var(--pec-subtle)] cursor-pointer"
           >
             <Download className="h-4 w-4" />
-            <span>Descargar Actualizar_PEC.bat</span>
+            <span>Descargar Update_PEC.bat</span>
           </button>
         </div>
 
         <div className="pec-surface flex items-center justify-between gap-3 rounded-lg border p-4">
           <div>
-            <div className="font-mono-num text-sm font-semibold">Instalar_PEC.bat</div>
+            <div className="font-mono-num text-sm font-semibold">Install_PEC.bat</div>
             <div className="text-xs text-[var(--pec-muted)]">Elige carpeta y crea acceso directo en Escritorio</div>
           </div>
           <button
             type="button"
             onClick={() => {
-              downloadTextFile(generateInstalarBat(), 'Instalar_PEC.bat');
-              onToast('Instalar_PEC.bat descargado');
+              downloadTextFile(generateInstalarBat(), 'Install_PEC.bat');
+              onToast('Install_PEC.bat descargado');
             }}
             className="pec-surface inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold hover:bg-[var(--pec-subtle)] cursor-pointer"
           >
@@ -220,14 +221,14 @@ git push -u origin ${branch || 'main'}`;
 
         <div className="pec-surface flex items-center justify-between gap-3 rounded-lg border p-4">
           <div>
-            <div className="font-mono-num text-sm font-semibold">Abrir_PEC.bat</div>
+            <div className="font-mono-num text-sm font-semibold">Open_PEC.bat</div>
             <div className="text-xs text-[var(--pec-muted)]">Abre PEC.html en Edge/Chrome como ventana propia</div>
           </div>
           <button
             type="button"
             onClick={() => {
-              downloadTextFile(generateAbrirBat(), 'Abrir_PEC.bat');
-              onToast('Abrir_PEC.bat descargado');
+              downloadTextFile(generateAbrirBat(), 'Open_PEC.bat');
+              onToast('Open_PEC.bat descargado');
             }}
             className="pec-surface inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold hover:bg-[var(--pec-subtle)] cursor-pointer"
           >
@@ -283,7 +284,7 @@ git push -u origin ${branch || 'main'}`;
               <span>GitHub compila</span>
             </div>
             <p className="mt-1 text-xs text-[var(--pec-muted)]">
-              Actions genera una Release con <span className="font-mono-num">PEC_Instalador.zip</span>, <span className="font-mono-num">PEC.html</span> y <span className="font-mono-num">Actualizar_PEC.bat</span>.
+              Actions genera una Release con <span className="font-mono-num">PEC_Installer.zip</span>, <span className="font-mono-num">PEC.html</span> y <span className="font-mono-num">Update_PEC.bat</span>.
             </p>
           </li>
           <li className="pec-subtle rounded-lg border p-3">
@@ -292,7 +293,7 @@ git push -u origin ${branch || 'main'}`;
               <span>Actualizas en PC</span>
             </div>
             <p className="mt-1 text-xs text-[var(--pec-muted)]">
-              Doble clic en <span className="font-mono-num">Actualizar_PEC.bat</span> actualiza la app en segundos sin tocar tus carpetas.
+              Doble clic en <span className="font-mono-num">Update_PEC.bat</span> actualiza la app en segundos sin tocar tus carpetas.
             </p>
           </li>
         </ol>

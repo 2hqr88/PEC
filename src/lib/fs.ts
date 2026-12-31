@@ -255,7 +255,10 @@ export function exportProjectCsv(data: ProjectData): void {
   const escCsv = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`;
   const lines = [headers.map(escCsv).join(',')];
   for (const r of data.rows) {
-    const invDates = (r.invoices || []).filter((i) => i.file).map((i) => formatDateShort(i.date)).join(' | ');
+    const invDates = (r.invoices || [])
+      .map((inv, idx) => (inv.file ? `(${String(idx + 1).padStart(2, '0')}) ${formatDateShort(inv.date)}` : ''))
+      .filter(Boolean)
+      .join(' | ');
     lines.push(
       [
         String(r.num).padStart(4, '0'),

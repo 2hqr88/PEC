@@ -8,6 +8,40 @@ export interface ChangelogEntry {
 
 export const PEC_CHANGELOG: ChangelogEntry[] = [
   {
+    version: '0.37.0',
+    date: '2026-12-31',
+    changes: {
+      en: [
+        'Added a collapsible Monthly spending timeline right after the Net Value vs Authorized bar in Dashboard, with a color-coded cumulative bar per month and separate bars per year (first expense month through Dec, restarting in Jan). Collapsed by default and remembers its last state per project.',
+        'Numbered attached invoices as (01), (02), etc., paired with their matching upload date in the Invoice Date column (and CSV/report exports).',
+        'Replacing an invoice now updates only its date while keeping its exact number and position.',
+        'Updated both user manuals.',
+      ],
+      es: [
+        'Se agregó la Línea de tiempo de gastos mensuales desplegable justo debajo de la barra Valor neto vs Autorizado en el Tablero, con barra acumulable por colores de cada mes y una barra separada por año (desde el primer mes de gasto hasta diciembre, reiniciando en enero). Inicia contraída por defecto y recuerda su estado por proyecto.',
+        'Las facturas adjuntas ahora se numeran como (01), (02), etc., vinculadas con su fecha correspondiente en la columna Fecha de factura (y en CSV/reporte).',
+        'Al reemplazar una factura solo se actualiza su fecha, conservando su número y posición exactos.',
+        'Se actualizaron ambos manuales.',
+      ],
+    },
+  },
+  {
+    version: '0.36.0',
+    date: '2026-12-31',
+    changes: {
+      en: [
+        'Standardized all installer, package, script, and doc filenames and .bat messages in English: PEC_Installer.zip (PEC_V0.36.0_Installer.zip), Install_PEC.bat, Open_PEC.bat, Update_PEC.bat, README.txt, and Power_Automate_Guide_PEC.txt.',
+        'Kept backward compatibility for legacy Actualizar_PEC.bat and PEC_Instalador.zip and left all data folders (_Data, Projects, _Inbox, Documents, Quotation, PO, Invoice) untouched.',
+        'Updated both user manuals.',
+      ],
+      es: [
+        'Se estandarizaron todos los nombres del instalador, scripts y documentos (y mensajes de los .bat) en inglés: PEC_Installer.zip (PEC_V0.36.0_Installer.zip), Install_PEC.bat, Open_PEC.bat, Update_PEC.bat, README.txt y Power_Automate_Guide_PEC.txt.',
+        'Se mantiene compatibilidad con Actualizar_PEC.bat y PEC_Instalador.zip antiguos; las carpetas _Data, Projects, _Inbox, Documents, Quotation, PO e Invoice no se modificaron.',
+        'Se actualizaron ambos manuales.',
+      ],
+    },
+  },
+  {
     version: '0.35.2',
     date: '2026-12-31',
     changes: {

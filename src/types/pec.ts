@@ -3,7 +3,7 @@
  * update BOTH manuals (src/components/ManualView.tsx and the embedded manual
  * in public/assets/aistudio/PEC_3c6f3fd7.html) and bump PEC_MANUAL_DATE.
  */
-export const PEC_VERSION = '0.35.2';
+export const PEC_VERSION = '0.37.0';
 export const PEC_RELEASE = '20261231';
 export const PEC_MANUAL_DATE = '2026-12-31';
 export const PEC_DEVELOPER = '2HQR88';
@@ -196,6 +196,10 @@ export function daysSince(iso?: string | null): number {
 
 export function safeFileName(value: string): string {
   return String(value).replace(/[^\w.-]+/g, '_');
+}
+
+export function formatInvoiceNum(idx: number): string {
+  return `(${String(idx + 1).padStart(2, '0')})`;
 }
 
 export function computeRequiredMissing(meta: ProjectMeta): string[] {

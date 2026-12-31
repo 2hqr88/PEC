@@ -3,6 +3,22 @@
 Todos los cambios importantes de **PEC** se registran en este archivo.
 El formato sigue [Semantic Versioning](https://semver.org/lang/es/).
 
+## [0.37.0] - 2026-12-31
+### Agregado
+- **Línea de tiempo mensual desplegable en Tablero (Dashboard)**: nuevo menú desplegable justo debajo de la barra **Valor neto vs Autorizado** con barra acumulable por colores de cada mes respecto al monto autorizado. Si el proyecto abarca más de un año, separa una barra por año (desde el primer mes de gastos hasta diciembre, iniciando nueva barra en enero). Inicia contraído por defecto y recuerda su estado abierto/cerrado por proyecto.
+- **Numeración y fecha vinculada en Facturas**: cada factura adjunta en la tabla de **Gastos** ahora se identifica como **`(01)`**, **`(02)`**, etc., vinculada a su fecha en **Fecha de factura** (y en CSV/reporte).
+
+### Corregido
+- **Reemplazo de facturas**: al reemplazar una factura existente en `PEC.html` o en la app web, ahora se **actualiza únicamente su fecha** al día del reemplazo, conservando exactamente su número y posición.
+- **Manuales actualizados** (app web y `PEC.html`) siguiendo la regla obligatoria de mantenimiento.
+
+## [0.36.0] - 2026-12-31
+### Cambiado
+- **Nombres del instalador y scripts estandarizados en inglés**: `PEC_Installer.zip` (descarga interna `PEC_V0.36.0_Installer.zip`), `Install_PEC.bat`, `Open_PEC.bat`, `Update_PEC.bat`, `README.txt` y `Power_Automate_Guide_PEC.txt`, junto con los mensajes de consola de los scripts `.bat`.
+- **Compatibilidad hacia atrás**: se mantiene detección de `Actualizar_PEC.bat` y `PEC_Instalador.zip` antiguos en el actualizador para instalaciones previas.
+- **Carpetas de datos intactas**: `_Data`, `Projects`, `_Inbox`, `Documents`, `Quotation`, `PO` e `Invoice` no se modificaron.
+- **Manuales actualizados** (app web y `PEC.html`) siguiendo la regla obligatoria de mantenimiento.
+
 ## [0.35.2] - 2026-12-31
 ### Mejorado
 - **Navegación con botón Regresar y Logo de PEC**: el botón **Regresar / Volver** ahora te devuelve exclusivamente a la **pantalla anterior** donde estabas trabajando (por ejemplo: Manual → Documentación → Configuración general → la pestaña exacta previa), mientras que hacer clic en el **logo de PEC** te lleva directo al inicio del **proyecto u hoja de gastos activa** (tanto en la app web como en `PEC.html`).
